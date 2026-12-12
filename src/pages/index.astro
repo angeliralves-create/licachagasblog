@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+<BaseLayout 
+  title="Finanças, Produtividade e Bem-estar" 
+  description="Dicas práticas sobre finanças pessoais, produtividade, carreira remota e bem-estar por Lica Chagas."
+>
+  <style>
+    .hero { background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%); color: #fff; padding: 2.5rem; border-radius: 16px; margin-bottom: 2.5rem; }
+    .hero h1 { margin: 0 0 0.75rem 0; font-size: 2rem; }
+    .filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      color: #44403c;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #c2410c;
+      color: #ffffff;
+      border-color: #c2410c;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 6px; background: #fff7ed; color: #c2410c; width: fit-content; margin-bottom: 0.75rem; text-transform: uppercase; }
+    .card h3 { margin: 0 0 0.6rem 0; font-size: 1.15rem; }
+    .card h3 a { color: #1c1917; text-decoration: none; }
+    .card h3 a:hover { color: #c2410c; }
+    .read-more { font-size: 0.88rem; font-weight: 600; color: #c2410c; text-decoration: none; margin-top: 1rem; }
+  </style>
+
+  <section class="hero">
+    <h1>Olá! Eu sou a Lica Chagas 👋</h1>
+    <p>Estratégias práticas sobre <strong>finanças pessoais, produtividade, carreira remota e bem-estar</strong> para você organizar sua vida e conquistar mais equilíbrio.</p>
+  </section>
+
+  <section>
+    <h2>Artigos Recentes / Recent Posts</h2>
+    
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Todos / All</button>
+      <button class="filter-btn" data-filter="pt">🇧🇷 Português</button>
+      <button class="filter-btn" data-filter="en">🇺🇸 English</button>
+      <button class="filter-btn" data-filter="es">🇪🇸 Español</button>
+    </div>
+
+    <div class="grid" id="posts-grid">
+      {posts.map((post) => (
+        <div class="card" data-lang={post.data.lang}>
+          <div>
+            <span class="badge">{post.data.lang} • {post.data.category}</span>
+            <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
+            <p style="color: #57534e; font-size: 0.92rem;">{post.data.description}</p>
+          </div>
+          <a href={`/blog/${post.id}`} class="read-more">Ler artigo →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.getAttribute('data-filter');
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-lang') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>
