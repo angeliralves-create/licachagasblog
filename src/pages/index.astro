@@ -3,89 +3,335 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const posts = (await getCollection('blog')).sort(
- (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
+
+const categoryLabels: Record<string, string> = {
+  financas: 'Finanças',
+  produtividade: 'Produtividade',
+  'bem-estar': 'Bem-estar',
+};
 ---
 <BaseLayout 
- title="Finanças, Produtividade e Bem-estar" 
- description="Dicas práticas sobre finanças pessoais, produtividade, carreira remota e bem-estar por Lica Chagas."
+  title="Finanças, Produtividade e Bem-estar" 
+  description="Dicas práticas sobre finanças pessoais, produtividade, carreira remota e bem-estar por Lica Chagas."
 >
- <style>
- .hero { background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%); color: #fff; padding: 2.5rem; border-radius: 16px; margin-bottom: 2.5rem; }
- .hero h1 { margin: 0 0 0.75rem 0; font-size: 2rem; }
- .filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
- .filter-btn {
- background: #ffffff;
- border: 1px solid #d6d3d1;
- color: #44403c;
- padding: 0.5rem 1rem;
- border-radius: 999px;
- font-size: 0.88rem;
- font-weight: 600;
- cursor: pointer;
- transition: all 0.2s;
- }
- .filter-btn:hover, .filter-btn.active {
- background: #c2410c;
- color: #ffffff;
- border-color: #c2410c;
- }
- .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
- .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
- .badge { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 6px; background: #fff7ed; color: #c2410c; width: fit-content; margin-bottom: 0.75rem; text-transform: uppercase; }
- .card h3 { margin: 0 0 0.6rem 0; font-size: 1.15rem; }
- .card h3 a { color: #1c1917; text-decoration: none; }
- .card h3 a:hover { color: #c2410c; }
- .read-more { font-size: 0.88rem; font-weight: 600; color: #c2410c; text-decoration: none; margin-top: 1rem; }
- </style>
+  <style>
+    /* Bloco Hero */
+    .hero {
+      background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
+      color: #ffffff;
+      padding: 3rem 2.5rem;
+      border-radius: 20px;
+      margin-bottom: 3rem;
+      box-shadow: 0 12px 30px -10px rgba(194, 65, 12, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
 
- <section class="hero">
- <h1>Olá! Eu sou a Lica Chagas 👋</h1>
- <p>Estratégias práticas sobre <strong>finanças pessoais, produtividade, carreira remota e bem-estar</strong> para você organizar sua vida e conquistar mais equilíbrio.</p>
- </section>
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
 
- <section>
- <h2>Artigos Recentes / Recent Posts</h2>
- 
- <div class="filter-bar">
- <button class="filter-btn active" data-filter="all">Todos / All</button>
- <button class="filter-btn" data-filter="pt">🇧🇷 Português</button>
- <button class="filter-btn" data-filter="en">🇺🇸 English</button>
- <button class="filter-btn" data-filter="es">🇪🇸 Español</button>
- </div>
+    .hero h1 {
+      color: #ffffff;
+      margin: 0 0 1rem 0;
+      font-size: 2.35rem;
+      line-height: 1.2;
+    }
 
- <div class="grid" id="posts-grid">
- {posts.map((post) => (
- <div class="card" data-lang={post.data.lang}>
- <div>
- <span class="badge">{post.data.lang} • {post.data.category}</span>
- <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
- <p style="color: #57534e; font-size: 0.92rem;">{post.data.description}</p>
- </div>
- <a href={`/blog/${post.id}`} class="read-more">Ler artigo →</a>
- </div>
- ))}
- </div>
- </section>
+    .hero p {
+      font-size: 1.05rem;
+      color: #ffedd5;
+      max-width: 650px;
+      margin: 0 0 1.75rem 0;
+      line-height: 1.65;
+    }
 
- <script>
- const buttons = document.querySelectorAll('.filter-btn');
- const cards = document.querySelectorAll('.card');
+    .hero p strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
 
- buttons.forEach(button => {
- button.addEventListener('click', () => {
- buttons.forEach(btn => btn.classList.remove('active'));
- button.classList.add('active');
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffff;
+      color: #c2410c;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
 
- const filter = button.getAttribute('data-filter');
- cards.forEach(card => {
- if (filter === 'all' || card.getAttribute('data-lang') === filter) {
- card.style.display = 'flex';
- } else {
- card.style.display = 'none';
- }
- });
- });
- });
- </script>
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Cabeçalho da seção e Filtros */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.65rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-sans);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
+    }
+
+    /* Grid e Cartões */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(28, 25, 23, 0.08);
+      border-color: #d6d3d1;
+    }
+
+    .card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+    }
+
+    .card-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c2410c;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      border-bottom: 1px solid #fed7aa;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: var(--primary);
+      border: 1px solid #fed7aa;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-date {
+      font-size: 0.78rem;
+      color: #78716c;
+    }
+
+    .card h3 {
+      margin: 0 0 0.65rem 0;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .card h3 a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .card h3 a:hover {
+      color: var(--primary);
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0 0 1.25rem 0;
+      flex-grow: 1;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding-top: 0.75rem;
+      border-top: 1px solid #f5f5f4;
+      transition: gap 0.2s;
+    }
+
+    .read-more:hover {
+      gap: 0.6rem;
+      color: var(--primary-hover);
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2rem 1.5rem; }
+      .hero h1 { font-size: 1.85rem; }
+    }
+  </style>
+
+  <section class="hero">
+    <span class="hero-tag">Finanças • Produtividade • Bem-estar</span>
+    <h1>Olá! Eu sou a Lica Chagas 👋</h1>
+    <p>Estratégias práticas sobre <strong>finanças pessoais, produtividade, carreira remota e bem-estar</strong> para você organizar sua rotina e conquistar mais equilíbrio.</p>
+    <a href="/sobre" class="hero-btn">Conheça minha história →</a>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <h2>Artigos Recentes</h2>
+      
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Todos / All</button>
+        <button class="filter-btn" data-filter="pt">🇧🇷 Português</button>
+        <button class="filter-btn" data-filter="en">🇺🇸 English</button>
+        <button class="filter-btn" data-filter="es">🇪🇸 Español</button>
+      </div>
+    </div>
+
+    <div class="grid" id="posts-grid">
+      {posts.map((post) => {
+        const formattedDate = post.data.date.toLocaleDateString('pt-BR', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        });
+        const catName = categoryLabels[post.data.category] || post.data.category;
+
+        return (
+          <article class="card" data-lang={post.data.lang} style="padding: 0; border-radius: 16px;">
+            {post.data.image ? (
+              <a href={`/blog/${post.id}`}>
+                <img src={post.data.image} alt={post.data.title} class="card-cover" loading="lazy" />
+              </a>
+            ) : (
+              <a href={`/blog/${post.id}`} style="text-decoration: none;">
+                <div class="card-placeholder">Lica Chagas • {catName}</div>
+              </a>
+            )}
+
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge">{post.data.lang} • {catName}</span>
+                <span class="card-date">{formattedDate}</span>
+              </div>
+
+              <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
+              <p class="card-desc">{post.data.description}</p>
+
+              <a href={`/blog/${post.id}`} class="read-more">
+                {post.data.lang === 'en' ? 'Read article →' : post.data.lang === 'es' ? 'Leer artículo →' : 'Ler artigo →'}
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.getAttribute('data-filter');
+        cards.forEach(card => {
+          const el = card as HTMLElement;
+          if (filter === 'all' || el.getAttribute('data-lang') === filter) {
+            el.style.display = 'flex';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
 </BaseLayout>
+
