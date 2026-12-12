@@ -14,6 +14,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <BaseLayout title={post.data.title} description={post.data.description} lang={post.data.lang}>
+  <p style="margin-bottom: 1rem;">
+    <a href="/" style="color: #c2410c; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
+      ← {post.data.lang === 'en' ? 'Back to all posts' : post.data.lang === 'es' ? 'Volver a los artículos' : 'Voltar para todos os artigos'}
+    </a>
+  </p>
+
   <article>
     <h1>{post.data.title}</h1>
     <p style="color: #57534e; font-size: 0.9rem;">Por Lica Chagas • {post.data.date.toLocaleDateString('pt-BR')}</p>
