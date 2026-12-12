@@ -1,0 +1,62 @@
+---
+const { title, description, lang = 'pt' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | Lica Chagas Blog</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c2410c;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e5e4;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text-main); line-height: 1.7; margin: 0; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .nav-container { max-width: 920px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .logo { font-size: 1.35rem; font-weight: 800; color: var(--text-main); text-decoration: none; letter-spacing: -0.02em; }
+    .logo span { color: var(--primary); }
+    main { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .ad-slot { background: #f5f5f4; border: 1px dashed #d6d3d1; border-radius: 12px; text-align: center; padding: 1rem; margin-bottom: 2rem; font-size: 0.8rem; color: #78716c; }
+    article { background: var(--surface); padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border); }
+    article img { max-width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; }
+    article a { color: var(--primary); }
+    footer { background: var(--surface); border-top: 1px solid var(--border); margin-top: 4rem; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.9rem; color: var(--text-muted); }
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .footer-links a { color: var(--text-main); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--primary); }
+    @media (max-width: 600px) { article { padding: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">Lica<span>Chagas</span></a>
+      <span style="font-size: 0.85rem; color: #57534e;">🇧🇷 PT • 🇺🇸 EN • 🇪🇸 ES</span>
+    </div>
+  </header>
+  <main>
+    <div class="ad-slot">Publicidade / Advertisement (Google AdSense)</div>
+    <slot />
+  </main>
+  <footer>
+    <div class="footer-links">
+      <a href="/sobre">Sobre Mim</a>
+      <a href="/contato">Contato</a>
+      <a href="/privacidade">Política de Privacidade</a>
+      <a href="/termos">Termos de Uso</a>
+    </div>
+    <p>© 2026 Lica Chagas Blog — Finanças, Produtividade e Bem-estar.</p>
+  </footer>
+</body>
+</html>
