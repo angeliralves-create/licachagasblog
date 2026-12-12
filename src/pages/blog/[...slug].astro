@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={post.data.title} description={post.data.description} lang={post.data.lang}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p style="color: #57534e; font-size: 0.9rem;">Por Lica Chagas • {post.data.date.toLocaleDateString('pt-BR')}</p>
+    {post.data.image && <img src={post.data.image} alt={post.data.title} loading="lazy" />}
+    <Content />
+  </article>
+</BaseLayout>
