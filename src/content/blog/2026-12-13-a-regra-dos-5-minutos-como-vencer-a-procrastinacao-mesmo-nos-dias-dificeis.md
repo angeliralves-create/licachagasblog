@@ -7,7 +7,7 @@ description: >-
 category: produtividade
 lang: pt
 date: 2026-12-13
-image: /imagens/regra-dos-5-minutos-como-vencer-a-procrastinacao.webp
+image: /imagens/regra-dos-5-minutos-como-vencer-a-procrastinacao-1.webp
 ---
 # A Regra dos 5 Minutos: Como Vencer a Procrastinação Mesmo nos Dias Difíceis
 
