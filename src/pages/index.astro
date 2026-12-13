@@ -6,10 +6,28 @@ const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-const categoryLabels: Record<string, string> = {
-  financas: 'Finanças',
-  produtividade: 'Produtividade',
-  'bem-estar': 'Bem-estar',
+const categoryLabels: Record<string, Record<string, string>> = {
+  pt: {
+    financas: 'Finanças',
+    produtividade: 'Produtividade',
+    'bem-estar': 'Bem-estar',
+  },
+  en: {
+    financas: 'Finance',
+    produtividade: 'Productivity',
+    'bem-estar': 'Wellness',
+  },
+  es: {
+    financas: 'Finanzas',
+    produtividade: 'Productividad',
+    'bem-estar': 'Bienestar',
+  },
+};
+
+const dateLocales: Record<string, string> = {
+  pt: 'pt-BR',
+  en: 'en-US',
+  es: 'es-ES',
 };
 ---
 <BaseLayout 
@@ -274,15 +292,16 @@ const categoryLabels: Record<string, string> = {
 
     <div class="grid" id="posts-grid">
       {posts.map((post) => {
-        const formattedDate = post.data.date.toLocaleDateString('pt-BR', {
+        const lang = post.data.lang || 'pt';
+        const formattedDate = post.data.date.toLocaleDateString(dateLocales[lang] || 'pt-BR', {
           day: '2-digit',
           month: 'short',
           year: 'numeric',
         });
-        const catName = categoryLabels[post.data.category] || post.data.category;
+        const catName = categoryLabels[lang]?.[post.data.category] || post.data.category;
 
         return (
-          <article class="card" data-lang={post.data.lang} style="padding: 0; border-radius: 16px;">
+          <article class="card" data-lang={lang} style="padding: 0; border-radius: 16px;">
             {post.data.image ? (
               <a href={`/blog/${post.id}`}>
                 <img src={post.data.image} alt={post.data.title} class="card-cover" loading="lazy" />
@@ -295,7 +314,7 @@ const categoryLabels: Record<string, string> = {
 
             <div class="card-body">
               <div class="card-meta">
-                <span class="badge">{post.data.lang} • {catName}</span>
+                <span class="badge">{lang} • {catName}</span>
                 <span class="card-date">{formattedDate}</span>
               </div>
 
@@ -303,7 +322,7 @@ const categoryLabels: Record<string, string> = {
               <p class="card-desc">{post.data.description}</p>
 
               <a href={`/blog/${post.id}`} class="read-more">
-                {post.data.lang === 'en' ? 'Read article →' : post.data.lang === 'es' ? 'Leer artículo →' : 'Ler artigo →'}
+                {lang === 'en' ? 'Read article →' : lang === 'es' ? 'Leer artículo →' : 'Ler artigo →'}
               </a>
             </div>
           </article>
@@ -316,13 +335,14 @@ const categoryLabels: Record<string, string> = {
     const buttons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
 
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        buttons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
 
-        const filter = button.getAttribute('data-filter');
-        cards.forEach(card => {
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach((card) => {
           const el = card as HTMLElement;
           if (filter === 'all' || el.getAttribute('data-lang') === filter) {
             el.style.display = 'flex';
@@ -334,4 +354,3 @@ const categoryLabels: Record<string, string> = {
     });
   </script>
 </BaseLayout>
-
