@@ -92,7 +92,7 @@ const { title, description, lang = 'pt' } = Astro.props;
     main {
       max-width: 960px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
+      padding: 1.5rem 1.5rem 2rem;
     }
 
     .ad-slot {
@@ -173,12 +173,11 @@ const { title, description, lang = 'pt' } = Astro.props;
 <body>
   <header>
     <div class="nav-container">
-      <a href="/" class="logo">Lica<span>Chagas</span></a>
+      <a href="/" class="logo">Lica <span>Chagas</span></a>
       <span class="lang-badge">🇧🇷 PT • 🇺🇸 EN • 🇪🇸 ES</span>
     </div>
   </header>
   <main>
-    <div class="ad-slot">Publicidade / Advertisement (Google AdSense)</div>
     <slot />
   </main>
   <footer>
