@@ -9,8 +9,6 @@ lang: pt
 date: 2026-12-13
 image: /imagens/regra-dos-5-minutos-como-vencer-a-procrastinacao-1.webp
 ---
-# A Regra dos 5 Minutos: Como Vencer a Procrastinação Mesmo nos Dias Difíceis
-
 Você já olhou para uma lista de tarefas, sabia exatamente o que precisava fazer, mas simplesmente não conseguiu começar?
 
 Pode ser responder a um e-mail, organizar a casa, estudar para uma prova ou concluir aquele projeto que está parado há dias. Quanto mais você pensa na tarefa, maior ela parece ficar.
