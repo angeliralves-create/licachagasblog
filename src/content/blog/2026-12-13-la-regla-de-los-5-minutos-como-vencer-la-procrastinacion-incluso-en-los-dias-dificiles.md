@@ -11,7 +11,7 @@ lang: es
 date: 2026-12-13
 image: /imagens/regla-de-los-5-minutos-como-vencer-la-procrastinacion.webp
 ---
-# ¿Alguna vez has mirado tu lista de tareas, sabiendo exactamente lo que necesitas hacer, pero simplemente no has conseguido comenzar?
+¿Alguna vez has mirado tu lista de tareas, sabiendo exactamente lo que necesitas hacer, pero simplemente no has conseguido comenzar?
 
 Puede tratarse de responder un correo electrónico, organizar la casa, estudiar para un examen o terminar un proyecto que llevas días posponiendo. Cuanto más piensas en la tarea, más difícil parece.
 
