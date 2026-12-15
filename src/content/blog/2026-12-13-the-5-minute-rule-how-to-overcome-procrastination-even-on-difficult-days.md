@@ -8,7 +8,7 @@ lang: en
 date: 2026-12-13
 image: /imagens/5-minute-rule-how-to-overcome-procrastination.webp
 ---
-# Have you ever looked at your to-do list, known exactly what needed to be done, but somehow found it impossible to get started?
+Have you ever looked at your to-do list, known exactly what needed to be done, but somehow found it impossible to get started?
 
 It might be answering an email, organizing your home, studying for an exam, or finishing a project you have been putting off for days. The more you think about the task, the more overwhelming it seems.
 
