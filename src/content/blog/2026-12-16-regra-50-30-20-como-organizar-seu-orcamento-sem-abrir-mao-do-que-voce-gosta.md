@@ -6,7 +6,7 @@ description: >-
 category: financas
 lang: pt
 date: 2026-12-16
-image: /imagens/regra-50-30-20-como-organizar-seu-orçamento.png
+image: /imagens/regra-50-30-20-como-organizar-seu-orcamento..webp
 ---
 Organizar a vida financeira não precisa significar planilhas intermináveis, anotações obsessivas de cada centavo ou cortar todos os pequenos prazeres do dia a dia.
 
