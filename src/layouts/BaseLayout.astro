@@ -14,9 +14,20 @@ const { title, description, lang = 'pt' } = Astro.props;
   <link href="https://googleapis.com" rel="stylesheet">
   <style is:global>
     :root {
+      /* Base & Pilar Casa & Decoração (Terracota) */
       --primary: #c2410c;
       --primary-light: #ffedd5;
       --primary-hover: #9a3412;
+
+      /* Pilar Beleza (Rosa Queimado) */
+      --beauty: #be5a52;
+      --beauty-light: #fce8e6;
+
+      /* Pilar Saúde e Bem-estar (Verde Sálvia) */
+      --wellness: #4d7c6f;
+      --wellness-light: #e6f0ed;
+
+      /* Superfícies e Tipografia */
       --bg: #fafaf9;
       --surface: #ffffff;
       --text-main: #1c1917;
@@ -188,7 +199,7 @@ const { title, description, lang = 'pt' } = Astro.props;
       <a href="/privacidade">Política de Privacidade</a>
       <a href="/termos">Termos de Uso</a>
     </div>
-    <p>© 2026 Lica Chagas Blog — Produtividade, Finanças e Bem-estar.</p>
+    <p>© 2026 Lica Chagas Blog — Beleza, Saúde, Bem-estar e Casa & Decoração.</p>
   </footer>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab48b7aca2824e20bb0b7f7f801cb642"}'></script>
