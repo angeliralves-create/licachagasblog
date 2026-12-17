@@ -1,73 +1,58 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const pageTitle = 'Sobre | Lica Chagas Blog';
+const pageTitle = 'Sobre';
 const pageDescription =
   'Conheça o Lica Chagas Blog: um espaço editorial dedicado a beleza, saúde, bem-estar e casa & decoração em Português, Inglês e Espanhol.';
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-    <article class="bg-white rounded-2xl p-8 sm:p-12 border border-stone-200/80 shadow-sm space-y-6 text-[#1c1917]">
-      <header class="border-b border-stone-200 pb-6">
-        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#ffedd5] text-[#c2410c] mb-3">
-          Nossa História & Propósito
-        </span>
-        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#1c1917]">
-          Sobre o Lica Chagas Blog
-        </h1>
-      </header>
+  <article>
+    <span style="display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: #ffedd5; color: #c2410c; margin-bottom: 1rem;">
+      Nossa História & Propósito
+    </span>
+    <h1>Sobre o Lica Chagas Blog</h1>
 
-      <p class="text-[#57534e] leading-relaxed">
-        Bem-vindo ao <strong class="text-[#1c1917]">Lica Chagas Blog</strong>, um espaço editorial criado para reunir ideias práticas, leves e acessíveis sobre <strong class="text-[#1c1917]">beleza, saúde, bem-estar e casa & decoração</strong>.
-      </p>
+    <p>
+      Bem-vindo ao <strong>Lica Chagas Blog</strong>, um espaço editorial criado para reunir ideias práticas, leves e acessíveis sobre <strong>beleza, saúde, bem-estar e casa & decoração</strong>.
+    </p>
 
-      <p class="text-[#57534e] leading-relaxed">
-        Acreditamos que cuidar de si mesma e transformar o ambiente onde vivemos não exige rotinas exaustivas nem grandes investimentos. Pequenos hábitos diários — desde um ritual simples de skincare ou uma xícara de chá antes de dormir até a organização afetiva de um cantinho da sala — têm o poder de trazer mais equilíbrio, conforto e autoestima para a rotina.
-      </p>
+    <p>
+      Acreditamos que cuidar de si mesma e transformar o ambiente onde vivemos não exige rotinas exaustivas nem grandes investimentos. Pequenos hábitos diários — desde um ritual simples de skincare ou uma xícara de chá antes de dormir até a organização afetiva de um cantinho da sala — têm o poder de trazer mais equilíbrio, conforto e autoestima para a rotina.
+    </p>
 
-      <h2 class="font-serif text-2xl font-bold text-[#1c1917] pt-2">
-        O que você encontra por aqui
-      </h2>
+    <h2>O que você encontra por aqui</h2>
+    <p>
+      Nosso conteúdo é organizado em três pilares principais, pensados para acompanhar diferentes momentos do seu dia:
+    </p>
 
-      <p class="text-[#57534e] leading-relaxed">
-        Nosso conteúdo é organizado em três pilares principais, pensados para acompanhar diferentes momentos do seu dia:
-      </p>
+    <ul style="list-style: none; padding: 0; display: grid; gap: 1rem; margin: 1.5rem 0;">
+      <li style="padding: 1.25rem; border-radius: 14px; background: #fce8e6; border: 1px solid rgba(190, 90, 82, 0.2);">
+        <strong style="color: #be5a52; display: block; margin-bottom: 0.25rem;">Beleza & Autocuidado</strong>
+        <span style="color: #57534e;">Dicas reais de cuidados com os cabelos, rotina de skincare, maquiagem prática, unhas e hábitos de autocuidado que cabem no seu tempo.</span>
+      </li>
+      <li style="padding: 1.25rem; border-radius: 14px; background: #e6f0ed; border: 1px solid rgba(77, 124, 111, 0.2);">
+        <strong style="color: #4d7c6f; display: block; margin-bottom: 0.25rem;">Saúde & Bem-estar</strong>
+        <span style="color: #57534e;">Orientações informativas sobre qualidade do sono, chás naturais, hidratação, hábitos saudáveis e equilíbrio mental para uma vida mais leve.</span>
+      </li>
+      <li style="padding: 1.25rem; border-radius: 14px; background: #ffedd5; border: 1px solid rgba(194, 65, 12, 0.2);">
+        <strong style="color: #c2410c; display: block; margin-bottom: 0.25rem;">Casa & Decoração</strong>
+        <span style="color: #57534e;">Inspirações de decoração afetiva e econômica, truques de organização, limpeza prática e cultivo de plantas para deixar o seu lar mais acolhedor.</span>
+      </li>
+    </ul>
 
-      <ul class="space-y-4 text-[#57534e]">
-        <li class="p-4 rounded-xl bg-[#fce8e6]/50 border border-[#be5a52]/20">
-          <strong class="text-[#be5a52] block mb-1">Beleza & Autocuidado</strong>
-          Dicas reais de cuidados com os cabelos, rotina de skincare, maquiagem prática, unhas e hábitos de autocuidado que cabem no seu tempo.
-        </li>
-        <li class="p-4 rounded-xl bg-[#e6f0ed]/50 border border-[#4d7c6f]/20">
-          <strong class="text-[#4d7c6f] block mb-1">Saúde & Bem-estar</strong>
-          Orientações informativas sobre qualidade do sono, chás naturais, hidratação, hábitos saudáveis e equilíbrio mental para uma vida mais leve.
-        </li>
-        <li class="p-4 rounded-xl bg-[#ffedd5]/50 border border-[#c2410c]/20">
-          <strong class="text-[#c2410c] block mb-1">Casa & Decoração</strong>
-          Inspirações de decoração afetiva e econômica, truques de organização, limpeza prática e cultivo de plantas para deixar o seu lar mais acolhedor.
-        </li>
-      </ul>
+    <h2>Conteúdo sem fronteiras (PT • EN • ES)</h2>
+    <p>
+      Para conectar leitores de diferentes lugares, todos os temas do <strong>Lica Chagas Blog</strong> são produzidos e publicados em três idiomas: <strong>Português, Inglês e Espanhol</strong>. Cada artigo é desenvolvido com pesquisa cuidadosa, linguagem clara e foco em utilidade real.
+    </p>
 
-      <h2 class="font-serif text-2xl font-bold text-[#1c1917] pt-2">
-        Conteúdo sem fronteiras (PT • EN • ES)
-      </h2>
+    <h2>Compromisso Editorial</h2>
+    <p>
+      Os artigos publicados neste blog têm caráter estritamente informativo, educativo e inspiracional. Nos conteúdos relacionados à saúde e bem-estar, incentivamos sempre o acompanhamento com profissionais habilitados para orientações individualizadas.
+    </p>
 
-      <p class="text-[#57534e] leading-relaxed">
-        Para conectar leitores de diferentes lugares, todos os temas do <strong class="text-[#1c1917]">Lica Chagas Blog</strong> são produzidos e publicados em três idiomas: <strong class="text-[#1c1917]">Português, Inglês e Espanhol</strong>. Cada artigo é desenvolvido com pesquisa cuidadosa, linguagem clara e foco em utilidade real.
-      </p>
-
-      <h2 class="font-serif text-2xl font-bold text-[#1c1917] pt-2">
-        Compromisso Editorial
-      </h2>
-
-      <p class="text-[#57534e] leading-relaxed">
-        Os artigos publicados neste blog têm caráter estritamente informativo, educativo e inspiracional. Nos conteúdos relacionados à saúde e bem-estar, incentivamos sempre o acompanhamento com profissionais habilitados para orientações individualizadas.
-      </p>
-
-      <p class="text-[#57534e] leading-relaxed pt-2">
-        Ficou com alguma dúvida, sugestão de tema ou quer conversar sobre parcerias? Acesse nossa página de <a href="/contato" class="text-[#c2410c] font-semibold hover:underline">Contato</a> — será um prazer falar com você!
-      </p>
-    </article>
-  </main>
+    <p>
+      Ficou com alguma dúvida, sugestão de tema ou quer conversar sobre parcerias? Acesse nossa página de <a href="/contato">Contato</a> — será um prazer falar com você!
+    </p>
+  </article>
 </BaseLayout>
