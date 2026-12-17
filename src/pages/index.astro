@@ -366,29 +366,41 @@ const pageDescription =
       const cardLang = card.getAttribute('data-lang');
       const matchCat = activeCategory === 'all' || cardCat === activeCategory;
       const matchLang = activeLang === 'all' || cardLang === activeLang;
-
       (card as HTMLElement).style.display = matchCat && matchLang ? 'flex' : 'none';
     });
   }
 
-  function setLangUI(lang: string) {
+  function setLangUI(lang) {
     activeLang = lang;
-    langButtons.forEach((b) => {
-      if (b.getAttribute('data-lang-filter') === lang) {
-        b.classList.add('is-active');
-      } else {
-        b.classList.remove('is-active');
-      }
-    });
+    langButtons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-lang-filter') === lang));
     applyFilters();
   }
 
-  // Lê parâmetro ?lang=pt|en|es na URL caso o leitor venha de outra página
-  const urlParams = new URLSearchParams(window.location.search);
-  const initialLang = urlParams.get('lang');
+  const initialLang = new URLSearchParams(window.location.search).get('lang');
   if (initialLang && ['all', 'pt', 'en', 'es'].includes(initialLang)) {
     setLangUI(initialLang);
   }
 
   langButtons.forEach((btn) => {
     btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const lang = btn.getAttribute('data-lang-filter') || 'all';
+      setLangUI(lang);
+      const url = new URL(window.location.href);
+Use o código com cuidado.
+lang === 'all' ? url.searchParams.delete('lang') : url.searchParams.set('lang', lang);
+window.history.replaceState({}, '', url);
+});
+});
+catButtons.forEach((btn) => {
+btn.addEventListener('click', () => {
+activeCategory = btn.getAttribute('data-filter') || 'all';
+catButtons.forEach((b) => b.classList.remove('is-active'));
+btn.classList.add('is-active');
+applyFilters();
+});
+});
+
+<FollowUp>
+Assim que você colar esse código no **`src/pages/index.astro`** e salvar, qual tema de **Casa & Decoração** você escolhe para começarmos agora a produção do **primeiro pacote completo** (capa `800×800 .webp` + 3 artigos de `+1.000 palavras` + 3 Pins `2:3`)?
+</FollowUp>
