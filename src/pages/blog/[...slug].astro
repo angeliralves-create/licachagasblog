@@ -12,15 +12,41 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+const categoryStyles = {
+  'Beleza': {
+    bg: '#fce8e6',
+    color: '#be5a52',
+    labels: { pt: 'Beleza', en: 'Beauty', es: 'Belleza' },
+  },
+  'Saúde e Bem-estar': {
+    bg: '#e6f0ed',
+    color: '#4d7c6f',
+    labels: { pt: 'Saúde e Bem-estar', en: 'Health & Wellness', es: 'Salud y Bienestar' },
+  },
+  'Casa & Decoração': {
+    bg: '#ffedd5',
+    color: '#c2410c',
+    labels: { pt: 'Casa & Decoração', en: 'Home & Decor', es: 'Hogar y Decoración' },
+  },
+};
+
+const cat = categoryStyles[post.data.category] || categoryStyles['Casa & Decoração'];
+const translatedLabel = cat.labels[post.data.lang] || post.data.category;
 ---
 <BaseLayout title={post.data.title} description={post.data.description} lang={post.data.lang}>
   <p style="margin-bottom: 1rem;">
-    <a href="/" style="color: #c2410c; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
+    <a href="/" style={`color: ${cat.color}; text-decoration: none; font-weight: 600; font-size: 0.9rem;`}>
       ← {post.data.lang === 'en' ? 'Back to all posts' : post.data.lang === 'es' ? 'Volver a los artículos' : 'Voltar para todos os artigos'}
     </a>
   </p>
 
   <article>
+    <span
+      style={`display: inline-block; padding: 0.28rem 0.85rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background-color: ${cat.bg}; color: ${cat.color}; margin-bottom: 0.85rem;`}
+    >
+      {translatedLabel}
+    </span>
     <h1>{post.data.title}</h1>
     <p style="color: #57534e; font-size: 0.9rem;">Por Lica Chagas • {post.data.date.toLocaleDateString('pt-BR')}</p>
     {post.data.image && <img src={post.data.image} alt={post.data.title} loading="lazy" />}
