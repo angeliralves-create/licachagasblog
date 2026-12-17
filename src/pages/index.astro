@@ -38,26 +38,13 @@ const pageDescription =
 <BaseLayout title={pageTitle} description={pageDescription}>
   <style>
     .hero-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1px solid #fed7aa;
       border-radius: 20px;
       padding: 2.75rem 2rem;
       text-align: center;
       margin-bottom: 2rem;
-      box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.03);
-    }
-
-    .hero-pill {
-      display: inline-block;
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: var(--primary-light);
-      color: var(--primary);
-      margin-bottom: 0.9rem;
+      box-shadow: 0 4px 20px -4px rgba(194, 65, 12, 0.06);
     }
 
     .hero-box h1 {
@@ -247,7 +234,6 @@ const pageDescription =
 
   <!-- Hero Section -->
   <section class="hero-box">
-    <span class="hero-pill">PT • EN • ES</span>
     <h1>Beleza, bem-estar e uma casa acolhedora, sem complicação.</h1>
     <p>
       Guias práticos e inspiradores sobre autocuidado, saúde cotidiana e decoração afetiva em Português, Inglês e Espanhol.
@@ -372,7 +358,9 @@ const pageDescription =
 
   function setLangUI(lang) {
     activeLang = lang;
-    langButtons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-lang-filter') === lang));
+    langButtons.forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-lang-filter') === lang);
+    });
     applyFilters();
   }
 
@@ -387,13 +375,18 @@ const pageDescription =
       const lang = btn.getAttribute('data-lang-filter') || 'all';
       setLangUI(lang);
       const url = new URL(window.location.href);
-lang === 'all' ? url.searchParams.delete('lang') : url.searchParams.set('lang', lang);
-window.history.replaceState({}, '', url);
-});
-});
-catButtons.forEach((btn) => {
-btn.addEventListener('click', () => {
-activeCategory = btn.getAttribute('data-filter') || 'all';
+      if (lang === 'all') {
+        url.searchParams.delete('lang');
+      } else {
+        url.searchParams.set('lang', lang);
+      }
+      window.history.replaceState({}, '', url);
+    });
+  });
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-filter') || 'all';
 catButtons.forEach((b) => b.classList.remove('is-active'));
 btn.classList.add('is-active');
 applyFilters();
