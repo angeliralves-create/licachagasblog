@@ -163,23 +163,13 @@ const pageDescription =
     }
 
     .category-badge {
+      display: inline-block;
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-    }
-
-    .lang-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
     }
 
     .card-title {
@@ -312,7 +302,11 @@ const pageDescription =
         const translatedLabel = cat.labels[post.data.lang] || post.data.category;
 
         return (
-          <div data-category={post.data.category} class="post-card">
+          <div
+            data-category={post.data.category}
+            data-lang={post.data.lang}
+            class="post-card"
+          >
             <a href={`/blog/${post.id}`} class="card-image-link">
               <img
                 src={post.data.image}
@@ -331,7 +325,6 @@ const pageDescription =
                 >
                   {translatedLabel}
                 </span>
-                <span class="lang-tag">{post.data.lang}</span>
               </div>
 
               <h2 class="card-title">
@@ -360,24 +353,42 @@ const pageDescription =
 </BaseLayout>
 
 <script>
-  const buttons = document.querySelectorAll('.filter-btn');
+  const catButtons = document.querySelectorAll('.filter-btn');
+  const langButtons = document.querySelectorAll('[data-lang-filter]');
   const cards = document.querySelectorAll('.post-card');
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
+  let activeCategory = 'all';
+  let activeLang = 'all';
 
-      buttons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+  function applyFilters() {
+    cards.forEach((card) => {
+      const cardCat = card.getAttribute('data-category');
+      const cardLang = card.getAttribute('data-lang');
+      const matchCat = activeCategory === 'all' || cardCat === activeCategory;
+      const matchLang = activeLang === 'all' || cardLang === activeLang;
 
-      cards.forEach((card) => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          (card as HTMLElement).style.display = 'flex';
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
-      });
+      (card as HTMLElement).style.display = matchCat && matchLang ? 'flex' : 'none';
     });
-  });
-</script>
+  }
+
+  function setLangUI(lang: string) {
+    activeLang = lang;
+    langButtons.forEach((b) => {
+      if (b.getAttribute('data-lang-filter') === lang) {
+        b.classList.add('is-active');
+      } else {
+        b.classList.remove('is-active');
+      }
+    });
+    applyFilters();
+  }
+
+  // Lê parâmetro ?lang=pt|en|es na URL caso o leitor venha de outra página
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialLang = urlParams.get('lang');
+  if (initialLang && ['all', 'pt', 'en', 'es'].includes(initialLang)) {
+    setLangUI(initialLang);
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
