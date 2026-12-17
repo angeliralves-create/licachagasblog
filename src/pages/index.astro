@@ -387,7 +387,6 @@ const pageDescription =
       const lang = btn.getAttribute('data-lang-filter') || 'all';
       setLangUI(lang);
       const url = new URL(window.location.href);
-Use o código com cuidado.
 lang === 'all' ? url.searchParams.delete('lang') : url.searchParams.set('lang', lang);
 window.history.replaceState({}, '', url);
 });
@@ -400,7 +399,4 @@ btn.classList.add('is-active');
 applyFilters();
 });
 });
-
-<FollowUp>
-Assim que você colar esse código no **`src/pages/index.astro`** e salvar, qual tema de **Casa & Decoração** você escolhe para começarmos agora a produção do **primeiro pacote completo** (capa `800×800 .webp` + 3 artigos de `+1.000 palavras` + 3 Pins `2:3`)?
-</FollowUp>
+</script>
