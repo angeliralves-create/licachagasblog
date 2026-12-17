@@ -37,48 +37,53 @@ const pageDescription =
 
 <BaseLayout title={pageTitle} description={pageDescription}>
   <style>
-    .hero {
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.75rem 2rem;
       text-align: center;
-      max-width: 720px;
-      margin: 1rem auto 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.03);
     }
 
     .hero-pill {
       display: inline-block;
-      padding: 0.35rem 1rem;
+      padding: 0.3rem 0.9rem;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      background: #ffedd5;
-      color: #c2410c;
-      margin-bottom: 1rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 0.9rem;
     }
 
-    .hero h1 {
-      font-size: 2.5rem;
-      margin: 0 0 1rem;
+    .hero-box h1 {
+      font-size: 2.15rem;
+      margin: 0 0 0.75rem;
       color: var(--text-main);
     }
 
-    .hero p {
-      font-size: 1.05rem;
+    .hero-box p {
+      font-size: 1rem;
       color: var(--text-muted);
-      margin: 0;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.65rem;
-      margin-bottom: 2.75rem;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
     }
 
     .filter-btn {
-      border: 2px solid transparent;
-      padding: 0.5rem 1.15rem;
+      border: 1px solid var(--border);
+      padding: 0.45rem 1.1rem;
       border-radius: 999px;
       font-family: var(--font-sans);
       font-size: 0.85rem;
@@ -89,18 +94,17 @@ const pageDescription =
 
     .filter-btn:hover {
       opacity: 0.88;
-      transform: translateY(-1px);
     }
 
     .filter-btn.is-active {
-      border-color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.12);
+      outline: 2px solid var(--text-main);
+      outline-offset: 2px;
     }
 
-    .posts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
+    .posts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
     }
 
     .post-card {
@@ -108,22 +112,25 @@ const pageDescription =
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.04);
+      box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.03);
       display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      flex-direction: row;
+      align-items: stretch;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .post-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.07);
     }
 
     .card-image-link {
-      display: block;
+      flex: 0 0 240px;
+      width: 240px;
       aspect-ratio: 1 / 1;
       overflow: hidden;
       background: #f5f5f4;
+      display: block;
     }
 
     .card-image-link img {
@@ -133,7 +140,7 @@ const pageDescription =
       display: block;
       margin: 0;
       border-radius: 0;
-      transition: transform 0.45s ease;
+      transition: transform 0.4s ease;
     }
 
     .post-card:hover .card-image-link img {
@@ -141,45 +148,46 @@ const pageDescription =
     }
 
     .card-body {
-      padding: 1.4rem;
+      padding: 1.65rem 1.85rem;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       flex: 1;
     }
 
     .card-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
     }
 
     .category-badge {
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     .lang-tag {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
-      background: #f5f5f4;
+      background: var(--bg);
+      border: 1px solid var(--border);
       color: var(--text-muted);
     }
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      line-height: 1.35;
-      margin: 0 0 0.65rem;
+      line-height: 1.3;
+      margin: 0 0 0.6rem;
     }
 
     .card-title a {
@@ -193,25 +201,24 @@ const pageDescription =
     }
 
     .card-excerpt {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.6;
-      margin: 0 0 1.25rem;
+      margin: 0 0 1.1rem;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      flex: 1;
     }
 
     .card-cta {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      margin-top: auto;
+      align-self: flex-start;
     }
 
     .card-cta:hover {
@@ -228,24 +235,28 @@ const pageDescription =
       color: var(--text-muted);
     }
 
-    @media (max-width: 900px) {
-      .posts-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 680px) {
+      .hero-box {
+        padding: 2rem 1.25rem;
       }
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 1.85rem;
+      .hero-box h1 {
+        font-size: 1.65rem;
       }
-      .posts-grid {
-        grid-template-columns: 1fr;
+      .post-card {
+        flex-direction: column;
+      }
+      .card-image-link {
+        flex: none;
+        width: 100%;
+      }
+      .card-body {
+        padding: 1.35rem;
       }
     }
   </style>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section class="hero-box">
     <span class="hero-pill">PT • EN • ES</span>
     <h1>Beleza, bem-estar e uma casa acolhedora, sem complicação.</h1>
     <p>
@@ -289,13 +300,13 @@ const pageDescription =
     </button>
   </section>
 
-  <!-- Grade de Artigos -->
+  <!-- Lista Editorial de Artigos -->
   {sortedPosts.length === 0 ? (
     <div class="empty-state">
       <p>Em breve novos artigos de Beleza, Saúde e Bem-estar e Casa & Decoração.</p>
     </div>
   ) : (
-    <section class="posts-grid" id="posts-grid">
+    <section class="posts-list" id="posts-grid">
       {sortedPosts.map((post) => {
         const cat = categoryStyles[post.data.category] || categoryStyles['Casa & Decoração'];
         const translatedLabel = cat.labels[post.data.lang] || post.data.category;
