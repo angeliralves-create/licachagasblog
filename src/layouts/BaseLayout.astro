@@ -79,14 +79,39 @@ const { title, description, lang = 'pt' } = Astro.props;
       font-style: italic;
     }
 
-    .lang-badge {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
       background: var(--bg);
-      padding: 0.35rem 0.85rem;
+      padding: 0.25rem;
       border-radius: 999px;
       border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+      background: rgba(28, 25, 23, 0.05);
+    }
+
+    .lang-btn.is-active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.08);
     }
 
     /* Conteúdo Principal */
@@ -94,19 +119,6 @@ const { title, description, lang = 'pt' } = Astro.props;
       max-width: 960px;
       margin: 0 auto;
       padding: 1.5rem 1.5rem 2rem;
-    }
-
-    .ad-slot {
-      background: #f5f5f4;
-      border: 1px dashed #d6d3d1;
-      border-radius: 12px;
-      text-align: center;
-      padding: 0.85rem;
-      margin-bottom: 2.5rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #78716c;
     }
 
     /* Estilo dos Artigos */
@@ -175,7 +187,12 @@ const { title, description, lang = 'pt' } = Astro.props;
   <header>
     <div class="nav-container">
       <a href="/" class="logo">Lica <span>Chagas</span></a>
-      <span class="lang-badge">🇧🇷 PT • 🇺🇸 EN • 🇪🇸 ES</span>
+      <nav class="lang-switcher" aria-label="Selecionar idioma">
+        <a href="/?lang=all" data-lang-filter="all" class="lang-btn is-active">Todos</a>
+        <a href="/?lang=pt" data-lang-filter="pt" class="lang-btn">🇧🇷 PT</a>
+        <a href="/?lang=en" data-lang-filter="en" class="lang-btn">🇺🇸 EN</a>
+        <a href="/?lang=es" data-lang-filter="es" class="lang-btn">🇪🇸 ES</a>
+      </nav>
     </div>
   </header>
   <main>
@@ -191,7 +208,7 @@ const { title, description, lang = 'pt' } = Astro.props;
     <p>© 2026 Lica Chagas Blog — Beleza, Saúde, Bem-estar e Casa & Decoração.</p>
   </footer>
   <!-- Cloudflare Web Analytics -->
-  <script type='module' src='https://cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab48b7aca2824e20bb0b7f7f801cb642"}'></script>
+  <script type='module' src='https://cloudflareinsights.com' data-cf-beacon='{"token": "ab48b7aca2824e20bb0b7f7f801cb642"}'></script>
   <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
