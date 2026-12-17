@@ -313,7 +313,7 @@ const pageDescription =
 
         return (
           <div data-category={post.data.category} class="post-card">
-            <a href={`/blog/${post.slug}`} class="card-image-link">
+            <a href={`/blog/${post.id}`} class="card-image-link">
               <img
                 src={post.data.image}
                 alt={post.data.title}
@@ -335,13 +335,13 @@ const pageDescription =
               </div>
 
               <h2 class="card-title">
-                <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
               </h2>
 
               <p class="card-excerpt">{post.data.description}</p>
 
               <a
-                href={`/blog/${post.slug}`}
+                href={`/blog/${post.id}`}
                 class="card-cta"
                 style={`color: ${cat.color};`}
               >
