@@ -237,9 +237,14 @@ const { title, description, lang = 'pt' } = Astro.props;
       var escolhido = url.searchParams.get("lang");
       if (escolhido === "all" || normalizar(escolhido)) {
         localStorage.setItem(CHAVE, escolhido);
+        // Recarrega a pagina no idioma escolhido, para a traducao
+        // dos textos fixos acontecer na hora, sem precisar atualizar.
+        event.preventDefault();
+        event.stopPropagation();
+        window.location.href = url.toString();
       }
     } catch (e) {}
-  });
+  }, true);
 
   // 2) Só age na página inicial e só quando ainda não há ?lang= na URL.
   var params = new URLSearchParams(window.location.search);
