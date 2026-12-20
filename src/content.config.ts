@@ -6,7 +6,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['financas', 'produtividade', 'bem-estar']).default('produtividade'),
+    category: z.enum(['Casa & Decoração', 'Beleza', 'Saúde e Bem-estar']),
     lang: z.enum(['pt', 'en', 'es']),
     date: z.coerce.date(),
     image: z.string().optional(),
