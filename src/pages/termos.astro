@@ -3,17 +3,67 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Termos de Uso | Terms of Use" description="Termos e condições de uso do Lica Chagas Blog.">
   <article>
-    <h1>Termos de Uso (Terms of Use)</h1>
-    <p><em>Última atualização: Dezembro de 2026</em></p>
-    <p>Ao acessar e navegar pelo <strong>Lica Chagas Blog</strong>, você concorda em cumprir estes termos de serviço e todas as leis e regulamentos aplicáveis.</p>
+    <!-- PORTUGUÊS -->
+    <div data-lang-content="pt">
+      <h1>Termos de Uso</h1>
+      <p><em>Última atualização: Dezembro de 2026</em></p>
+      <p>Ao acessar e navegar pelo <strong>Lica Chagas Blog</strong>, você concorda em cumprir estes termos de serviço e todas as leis e regulamentos aplicáveis.</p>
 
-    <h2>1. Caráter Informativo e Isenção de Responsabilidade</h2>
-    <p>Todos os conteúdos publicados neste blog sobre finanças pessoais, produtividade, trabalho remoto e bem-estar têm caráter exclusivamente informativo e educacional. As informações refletem pesquisas e experiências práticas da autora, não substituindo aconselhamento financeiro certificado, jurídico, médico ou psicológico individualizado.</p>
+      <h2>1. Caráter Informativo e Isenção de Responsabilidade</h2>
+      <p>Todos os conteúdos publicados neste blog sobre beleza, saúde, bem-estar e casa & decoração têm caráter exclusivamente informativo, educativo e inspiracional. As informações refletem pesquisas e experiências práticas da autora, não substituindo aconselhamento médico, psicológico, nutricional ou de qualquer profissional habilitado de forma individualizada.</p>
 
-    <h2>2. Direitos Autorais</h2>
-    <p>Todo o conteúdo textual, estrutural e visual original deste site pertence ao <strong>Lica Chagas Blog</strong> e é protegido pelas leis de direitos autorais. Não é permitida a cópia ou reprodução integral dos artigos sem autorização prévia por escrito.</p>
+      <h2>2. Direitos Autorais</h2>
+      <p>Todo o conteúdo textual, estrutural e visual original deste site pertence ao <strong>Lica Chagas Blog</strong> e é protegido pelas leis de direitos autorais. Não é permitida a cópia ou reprodução integral dos artigos sem autorização prévia por escrito.</p>
 
-    <h2>3. Links Externos e Modificações</h2>
-    <p>Este blog pode conter links para sites externos e ferramentas recomendadas sobre os quais não possuímos controle de conteúdo ou políticas. Reservamo-nos o direito de atualizar estes termos a qualquer momento sem aviso prévio.</p>
+      <h2>3. Links Externos e Modificações</h2>
+      <p>Este blog pode conter links para sites externos e ferramentas recomendadas sobre os quais não possuímos controle de conteúdo ou políticas. Reservamo-nos o direito de atualizar estes termos a qualquer momento sem aviso prévio.</p>
+    </div>
+
+    <!-- ENGLISH -->
+    <div data-lang-content="en" hidden>
+      <h1>Terms of Use</h1>
+      <p><em>Last updated: December 2026</em></p>
+      <p>By accessing and browsing the <strong>Lica Chagas Blog</strong>, you agree to comply with these terms of service and all applicable laws and regulations.</p>
+
+      <h2>1. Informative Nature and Disclaimer</h2>
+      <p>All content published on this blog about beauty, health, wellness and home & decor is exclusively informative, educational and inspirational. The information reflects the author's research and practical experience and does not replace individualized medical, psychological, nutritional or any other qualified professional advice.</p>
+
+      <h2>2. Copyright</h2>
+      <p>All original textual, structural and visual content on this website belongs to the <strong>Lica Chagas Blog</strong> and is protected by copyright laws. Copying or fully reproducing the articles without prior written authorization is not permitted.</p>
+
+      <h2>3. External Links and Changes</h2>
+      <p>This blog may contain links to external websites and recommended tools over whose content or policies we have no control. We reserve the right to update these terms at any time without prior notice.</p>
+    </div>
+
+    <!-- ESPAÑOL -->
+    <div data-lang-content="es" hidden>
+      <h1>Términos de Uso</h1>
+      <p><em>Última actualización: Diciembre de 2026</em></p>
+      <p>Al acceder y navegar por el <strong>Lica Chagas Blog</strong>, aceptas cumplir estos términos de servicio y todas las leyes y reglamentos aplicables.</p>
+
+      <h2>1. Carácter Informativo y Exención de Responsabilidad</h2>
+      <p>Todos los contenidos publicados en este blog sobre belleza, salud, bienestar y hogar y decoración tienen un carácter exclusivamente informativo, educativo e inspiracional. La información refleja investigaciones y experiencias prácticas de la autora y no sustituye el asesoramiento médico, psicológico, nutricional ni de ningún profesional calificado de forma individualizada.</p>
+
+      <h2>2. Derechos de Autor</h2>
+      <p>Todo el contenido textual, estructural y visual original de este sitio pertenece al <strong>Lica Chagas Blog</strong> y está protegido por las leyes de derechos de autor. No está permitida la copia o reproducción integral de los artículos sin autorización previa por escrito.</p>
+
+      <h2>3. Enlaces Externos y Modificaciones</h2>
+      <p>Este blog puede contener enlaces a sitios externos y herramientas recomendadas sobre los cuales no tenemos control de contenido ni de políticas. Nos reservamos el derecho de actualizar estos términos en cualquier momento sin aviso previo.</p>
+    </div>
   </article>
+
+  <script is:inline>
+    (function () {
+      var lang = new URLSearchParams(window.location.search).get("lang");
+      if (!lang) {
+        try { lang = localStorage.getItem("lica-lang"); } catch (e) {}
+      }
+      if (lang !== "en" && lang !== "es") lang = "pt";
+      document.querySelectorAll("[data-lang-content]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang-content") !== lang;
+      });
+      var titulos = { pt: "Termos de Uso", en: "Terms of Use", es: "Términos de Uso" };
+      document.title = titulos[lang] + " | Lica Chagas Blog";
+    })();
+  </script>
 </BaseLayout>
