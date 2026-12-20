@@ -213,15 +213,11 @@ const { title, description, lang = 'pt' } = Astro.props;
 
   <!-- Idioma automático (navegador/país) + tradução dos textos fixos -->
   <script is:inline>
-// Lica Chagas Blog — idioma completo: detecção automática + tradução dos textos fixos
-// Cole dentro de <script is:inline> ... </script> no BaseLayout.astro,
-// logo antes do fechamento do </body>. Um bloco só faz tudo:
-// 1) detecta o idioma (escolha salva > idioma do navegador > país pelo Cloudflare)
-// 2) abre a home em ?lang=pt, ?lang=en ou ?lang=es
-// 3) traduz os textos fixos da página para o idioma escolhido
+// Lica Chagas Blog — idioma completo: deteccao automatica + traducao dos textos fixos
+// 1) detecta o idioma (escolha salva, idioma do navegador, pais pelo Cloudflare)
+// 2) abre a home no idioma certo  3) traduz os textos fixos da pagina
 
 // Lica Chagas Blog — idioma automático (PT / EN / ES)
-// Cole dentro de <script is:inline> ... </script> no <head> do BaseLayout.astro
 (function () {
   var SUPORTADOS = ["pt", "en", "es"];
   var CHAVE = "lica-lang";
@@ -299,8 +295,6 @@ const { title, description, lang = 'pt' } = Astro.props;
 })();
 
 // Lica Chagas Blog — tradução dos textos fixos (PT → EN / ES)
-// Cole dentro de <script is:inline> ... </script> no BaseLayout.astro,
-// de preferência logo antes do fechamento do </body>.
 (function () {
   var params = new URLSearchParams(window.location.search);
   var lang = params.get("lang");
