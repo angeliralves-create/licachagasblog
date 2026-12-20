@@ -13,6 +13,11 @@ const sortedPosts = allPosts.sort((a, b) => {
 });
 
 const categoryStyles = {
+  'Casa & Decoração': {
+    bg: '#ffedd5',
+    color: '#c2410c',
+    labels: { pt: 'Casa & Decoração', en: 'Home & Decor', es: 'Hogar y Decoración' },
+  },
   'Beleza': {
     bg: '#fce8e6',
     color: '#be5a52',
@@ -22,11 +27,6 @@ const categoryStyles = {
     bg: '#e6f0ed',
     color: '#4d7c6f',
     labels: { pt: 'Saúde e Bem-estar', en: 'Health & Wellness', es: 'Salud y Bienestar' },
-  },
-  'Casa & Decoração': {
-    bg: '#ffedd5',
-    color: '#c2410c',
-    labels: { pt: 'Casa & Decoração', en: 'Home & Decor', es: 'Hogar y Decoración' },
   },
 };
 
@@ -252,6 +252,14 @@ const pageDescription =
     </button>
     <button
       type="button"
+      data-filter="Casa & Decoração"
+      class="filter-btn"
+      style="background: #ffedd5; color: #c2410c;"
+    >
+      Casa & Decoração
+    </button>
+    <button
+      type="button"
       data-filter="Beleza"
       class="filter-btn"
       style="background: #fce8e6; color: #be5a52;"
@@ -265,14 +273,6 @@ const pageDescription =
       style="background: #e6f0ed; color: #4d7c6f;"
     >
       Saúde e Bem-estar
-    </button>
-    <button
-      type="button"
-      data-filter="Casa & Decoração"
-      class="filter-btn"
-      style="background: #ffedd5; color: #c2410c;"
-    >
-      Casa & Decoração
     </button>
   </section>
 
@@ -387,9 +387,9 @@ const pageDescription =
   catButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.getAttribute('data-filter') || 'all';
-catButtons.forEach((b) => b.classList.remove('is-active'));
-btn.classList.add('is-active');
-applyFilters();
-});
-});
+      catButtons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      applyFilters();
+    });
+  });
 </script>
