@@ -3,21 +3,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Contato | Contact" description="Entre em contato com Lica Chagas Blog.">
   <article>
-    <h1>Contato (Contact)</h1>
-    <p>Tem alguma dúvida, sugestão de tema ou proposta de parceria? Ficarei muito feliz em conversar com você!</p>
-    
-    <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
-      <p style="margin: 0 0 0.5rem 0;"><strong>E-mail oficial / Official Email:</strong></p>
-      <p style="margin: 0; font-size: 1.1rem;">
-        <a href="mailto:licachagasblog@gmail.com" style="font-weight: 700;">licachagasblog@gmail.com</a>
-      </p>
+    <!-- PORTUGUÊS -->
+    <div data-lang-content="pt">
+      <h1>Contato</h1>
+      <p>Tem alguma dúvida, sugestão de tema ou proposta de parceria? Ficarei muito feliz em conversar com você!</p>
+
+      <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+        <p style="margin: 0 0 0.5rem 0;"><strong>E-mail oficial:</strong></p>
+        <p style="margin: 0; font-size: 1.1rem;">
+          <a href="mailto:licachagasblog@gmail.com" style="font-weight: 700;">licachagasblog@gmail.com</a>
+        </p>
+      </div>
+
+      <p>Respondemos às mensagens em <strong>Português, Inglês e Espanhol</strong> em até 48 horas úteis.</p>
     </div>
 
-    <p>Respondemos às mensagens em <strong>Português, Inglês e Espanhol</strong> em até 48 horas úteis.</p>
+    <!-- ENGLISH -->
+    <div data-lang-content="en" hidden>
+      <h1>Contact</h1>
+      <p>Have a question, topic suggestion, or partnership inquiry? I would be very happy to talk with you!</p>
 
-    <hr style="border: none; border-top: 1px solid #e7e5e4; margin: 2rem 0;" />
+      <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+        <p style="margin: 0 0 0.5rem 0;"><strong>Official Email:</strong></p>
+        <p style="margin: 0; font-size: 1.1rem;">
+          <a href="mailto:licachagasblog@gmail.com" style="font-weight: 700;">licachagasblog@gmail.com</a>
+        </p>
+      </div>
 
-    <p><strong>English:</strong> Have a question, topic suggestion, or partnership inquiry? Feel free to reach out at <a href="mailto:licachagasblog@gmail.com">licachagasblog@gmail.com</a>. We reply within 48 business hours.</p>
-    <p><strong>Español:</strong> ¿Tienes alguna duda, sugerencia de tema o propuesta de colaboración? Escríbenos a <a href="mailto:licachagasblog@gmail.com">licachagasblog@gmail.com</a>. Respondemos en un plazo de 48 horas hábiles.</p>
+      <p>We reply to messages in <strong>Portuguese, English and Spanish</strong> within 48 business hours.</p>
+    </div>
+
+    <!-- ESPAÑOL -->
+    <div data-lang-content="es" hidden>
+      <h1>Contacto</h1>
+      <p>¿Tienes alguna duda, sugerencia de tema o propuesta de colaboración? ¡Me encantará conversar contigo!</p>
+
+      <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+        <p style="margin: 0 0 0.5rem 0;"><strong>Correo oficial:</strong></p>
+        <p style="margin: 0; font-size: 1.1rem;">
+          <a href="mailto:licachagasblog@gmail.com" style="font-weight: 700;">licachagasblog@gmail.com</a>
+        </p>
+      </div>
+
+      <p>Respondemos a los mensajes en <strong>Portugués, Inglés y Español</strong> en un plazo de 48 horas hábiles.</p>
+    </div>
   </article>
+
+  <script is:inline>
+    (function () {
+      var lang = new URLSearchParams(window.location.search).get("lang");
+      if (!lang) {
+        try { lang = localStorage.getItem("lica-lang"); } catch (e) {}
+      }
+      if (lang !== "en" && lang !== "es") lang = "pt";
+      document.querySelectorAll("[data-lang-content]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang-content") !== lang;
+      });
+      var titulos = { pt: "Contato", en: "Contact", es: "Contacto" };
+      document.title = titulos[lang] + " | Lica Chagas Blog";
+    })();
+  </script>
 </BaseLayout>
