@@ -60,6 +60,16 @@ const pageDescription =
       margin: 0 auto;
     }
 
+    .hero-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-top: 1.5rem;
+      display: block;
+    }
+
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -238,6 +248,15 @@ const pageDescription =
     <p>
       Guias práticos e inspiradores sobre autocuidado, saúde cotidiana e decoração afetiva em Português, Inglês e Espanhol.
     </p>
+    <img
+      src="/images/capa-lica-chagas-blog.webp"
+      alt="Lica Chagas Blog: casa e decoração, beleza e saúde e bem-estar"
+      width="1600"
+      height="912"
+      loading="eager"
+      fetchpriority="high"
+      class="hero-img"
+    />
   </section>
 
   <!-- Filtros de Categoria -->
