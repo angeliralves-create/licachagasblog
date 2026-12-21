@@ -25,9 +25,9 @@ content:
         type: select
         options:
           values:
+            - Casa & Decoração
             - Beleza
             - Saúde e Bem-estar
-            - Casa & Decoração
         required: true
       - name: lang
         label: Idioma
@@ -46,6 +46,14 @@ content:
         label: Imagem de Capa (800x800 .webp)
         type: image
         required: true
+      - name: fotoArtigo
+        label: Foto no meio do artigo (opcional)
+        type: image
+        required: false
+      - name: fotoArtigoAlt
+        label: Descrição da foto do artigo (texto alternativo)
+        type: string
+        required: false
       - name: body
         label: Conteúdo do Artigo
         type: rich-text
