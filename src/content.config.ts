@@ -10,6 +10,8 @@ const blog = defineCollection({
     lang: z.enum(['pt', 'en', 'es']),
     date: z.coerce.date(),
     image: z.string().optional(),
+    fotoArtigo: z.string().optional(),
+    fotoArtigoAlt: z.string().optional(),
   }),
 });
 
