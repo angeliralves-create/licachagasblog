@@ -1,0 +1,83 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { title, description, category, lang, date, image, fotoArtigo, fotoArtigoAlt } = Astro.props;
+
+const cores = {
+  'Casa & Decoração': { texto: '#c2410c', fundo: '#ffedd5' },
+  'Beleza': { texto: '#be5a52', fundo: '#fce8e6' },
+  'Saúde e Bem-estar': { texto: '#4d7c6f', fundo: '#e6f0ed' },
+};
+const cor = cores[category] ?? cores['Casa & Decoração'];
+
+const dataFormatada = new Date(date).toLocaleDateString(
+  lang === 'en' ? 'en-US' : lang === 'es' ? 'es-ES' : 'pt-BR',
+  { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }
+);
+---
+
+<BaseLayout title={title} description={description} lang={lang}>
+  <article>
+    <span
+      class="categoria"
+      style={`color: ${cor.texto}; background: ${cor.fundo};`}
+    >
+      {category}
+    </span>
+    <h1>{title}</h1>
+    <p class="meta">Por Lica Chagas • {dataFormatada}</p>
+
+    {image && <img src={image} alt={title} class="capa" loading="eager" />}
+
+    <slot />
+
+    {fotoArtigo && (
+      <img
+        src={fotoArtigo}
+        alt={fotoArtigoAlt ?? title}
+        class="foto-artigo"
+        loading="lazy"
+      />
+    )}
+  </article>
+
+  <script is:inline>
+    // Move a foto do artigo para o meio do texto (depois do 4º parágrafo).
+    (function () {
+      var foto = document.querySelector('.foto-artigo');
+      if (!foto) return;
+      var paragrafos = document.querySelectorAll('article > p:not(.meta)');
+      if (paragrafos.length > 4) {
+        paragrafos[3].after(foto);
+      }
+    })();
+  </script>
+
+  <style>
+    .categoria {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .capa,
+    .foto-artigo {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+    }
+  </style>
+</BaseLayout>
