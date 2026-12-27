@@ -48,8 +48,74 @@ const translatedLabel = cat.labels[post.data.lang] || post.data.category;
       {translatedLabel}
     </span>
     <h1>{post.data.title}</h1>
-    <p style="color: #57534e; font-size: 0.9rem;">Por Lica Chagas • {post.data.date.toLocaleDateString('pt-BR')}</p>
+    <p style="color: #57534e; font-size: 0.9rem; margin-bottom: 1.5rem;">Por Lica Chagas • {post.data.date.toLocaleDateString('pt-BR')}</p>
     {post.data.image && <img src={post.data.image} alt={post.data.title} loading="lazy" />}
     <Content />
+    {post.data.fotoArtigo && (
+      <img
+        src={post.data.fotoArtigo}
+        alt={post.data.fotoArtigoAlt ?? post.data.title}
+        class="foto-artigo"
+        loading="lazy"
+      />
+    )}
   </article>
+
+  <script is:inline>
+    // Move a foto do artigo para o meio do texto (depois do 4º parágrafo).
+    (function () {
+      var foto = document.querySelector('.foto-artigo');
+      if (!foto) return;
+      var paragrafos = document.querySelectorAll('article > p');
+      if (paragrafos.length > 4) {
+        paragrafos[3].after(foto);
+      }
+    })();
+  </script>
+
+  <style>
+    article :global(p) {
+      margin-bottom: 1.1rem;
+      line-height: 1.75;
+    }
+
+    article :global(h2) {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      line-height: 1.3;
+      margin-top: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    article :global(h3) {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.35;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    article :global(ul),
+    article :global(ol) {
+      margin-bottom: 1.1rem;
+      padding-left: 1.4rem;
+      line-height: 1.75;
+    }
+
+    article :global(li) {
+      margin-bottom: 0.4rem;
+    }
+
+    article :global(table) {
+      margin-bottom: 1.1rem;
+    }
+
+    .foto-artigo {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      margin: 1.75rem 0;
+    }
+  </style>
 </BaseLayout>
