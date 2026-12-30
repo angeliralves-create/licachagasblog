@@ -166,11 +166,11 @@ Some acessórios dourados, um cinto fino, sandália de tiras e um penteado simpl
 
 *💛 Se você comprar por algum link daqui, recebo uma pequena comissão que ajuda a manter o blog — e você não paga nada a mais por isso. Obrigada pelo apoio!*
 
-- **Vestido branco soltinho de alcinha** (escolha a cor Branco) na Shopee → [Ver na Shopee](https://s.shopee.com.br/5frOtJ2uYy)
-- **Blusa de cetim de festa** (escolha a cor Vermelho) na Shopee → [Ver na Shopee](https://s.shopee.com.br/5qAp5c2HE1)
-- **Sandália dourada de tiras finas com salto bloco** (escolha a cor Dourado) na Shopee → [Ver na Shopee](https://s.shopee.com.br/5LEYUh4BEw)
-- **Brinco dourado cravejado de festa** na Shopee → [Ver na Shopee](https://s.shopee.com.br/5VXyh03Xtz)
-- **Bolsa clutch dourada de festa** (escolha a cor Dourado) na Shopee → [Ver na Shopee](https://s.shopee.com.br/6L75gX0NDA)
+- **Vestido branco soltinho de alcinha** (escolha a cor Branco) → [Amei, quero ver!](https://s.shopee.com.br/5frOtJ2uYy)
+- **Blusa de cetim de festa** (escolha a cor Vermelho) → [Amei, quero ver!](https://s.shopee.com.br/5qAp5c2HE1)
+- **Sandália dourada de tiras finas com salto bloco** (escolha a cor Dourado) → [Amei, quero ver!](https://s.shopee.com.br/5LEYUh4BEw)
+- **Brinco dourado cravejado de festa** → [Amei, quero ver!](https://s.shopee.com.br/5VXyh03Xtz)
+- **Bolsa clutch dourada de festa** (escolha a cor Dourado) → [Amei, quero ver!](https://s.shopee.com.br/6L75gX0NDA)
 
 
 ## **Conclusão**
