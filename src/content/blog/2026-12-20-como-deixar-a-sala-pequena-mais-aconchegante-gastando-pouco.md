@@ -186,11 +186,11 @@ Uma planta alta em um canto vazio aproveita o espaço vertical e não atrapalha 
 
 *💛 Se você comprar por algum link daqui, recebo uma pequena comissão que ajuda a manter o blog — e você não paga nada a mais por isso. Obrigada pelo apoio!*
 
-- **Manta de tricô decorativa para sofá** na Shopee → [Ver na Shopee](https://s.shopee.com.br/1gLA0vgiFA)
-- **Kit de almofadas terracota e areia com enchimento** na Shopee → [Ver na Shopee](https://s.shopee.com.br/4LLvBqwYTR)
-- **Abajur de mesa LED de luz quente** na Shopee → [Ver na Shopee](https://s.shopee.com.br/1gLA0yfQox)
-- **Jiboia natural pendente** na Shopee → [Ver na Shopee](https://s.shopee.com.br/7KzWlPadpA)
-- **Vaso de cerâmica terracota artesanal** na Shopee → [Ver na Shopee](https://s.shopee.com.br/9fNRXijMlT)
+- **Manta de tricô decorativa para sofá** → [Amei, quero ver!](https://s.shopee.com.br/1gLA0vgiFA)
+- **Kit de almofadas terracota e areia com enchimento** → [Amei, quero ver!](https://s.shopee.com.br/4LLvBqwYTR)
+- **Abajur de mesa LED de luz quente** → [Amei, quero ver!](https://s.shopee.com.br/1gLA0yfQox)
+- **Jiboia natural pendente** → [Amei, quero ver!](https://s.shopee.com.br/7KzWlPadpA)
+- **Vaso de cerâmica terracota artesanal** → [Amei, quero ver!](https://s.shopee.com.br/9fNRXijMlT)
 
 ## **Conclusão**
 
