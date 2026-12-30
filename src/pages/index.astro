@@ -149,4 +149,20 @@ const pageDescription = 'Guias práticos de beleza, saúde, bem-estar e casa & d
       setLangUI(lang);
       const url = new URL(window.location.href);
       if (lang === 'all') {
-        url.searchParams.delete
+        url.searchParams.delete('lang');
+      } else {
+        url.searchParams.set('lang', lang);
+      }
+      window.history.replaceState({}, '', url);
+    });
+  });
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-filter') || 'all';
+      catButtons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      applyFilters();
+    });
+  });
+</script>
