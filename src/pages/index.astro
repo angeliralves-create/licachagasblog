@@ -16,16 +16,22 @@ const categoryStyles = {
   'Casa & Decoração': {
     bg: '#ffedd5',
     color: '#c2410c',
+    light: '#d95316',
+    shadow: 'rgba(194, 65, 12, 0.28)',
     labels: { pt: 'Casa & Decoração', en: 'Home & Decor', es: 'Hogar y Decoración' },
   },
   'Beleza': {
     bg: '#fce8e6',
     color: '#be5a52',
+    light: '#d06a61',
+    shadow: 'rgba(190, 90, 82, 0.28)',
     labels: { pt: 'Beleza', en: 'Beauty', es: 'Belleza' },
   },
   'Saúde e Bem-estar': {
     bg: '#e6f0ed',
     color: '#4d7c6f',
+    light: '#5d9182',
+    shadow: 'rgba(77, 124, 111, 0.28)',
     labels: { pt: 'Saúde e Bem-estar', en: 'Health & Wellness', es: 'Salud y Bienestar' },
   },
 };
@@ -38,13 +44,21 @@ const pageDescription =
 <BaseLayout title={pageTitle} description={pageDescription}>
   <style>
     .hero-box {
-      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-      border: 1px solid #fed7aa;
-      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(252, 232, 230, 0.95), transparent 24rem),
+        radial-gradient(circle at 92% 0%, rgba(230, 240, 237, 0.95), transparent 24rem),
+        linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1px solid rgba(254, 215, 170, 0.95);
+      border-radius: 26px;
       padding: 2.75rem 2rem;
       text-align: center;
       margin-bottom: 2rem;
-      box-shadow: 0 4px 20px -4px rgba(194, 65, 12, 0.06);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 26px 55px -34px rgba(194, 65, 12, 0.42),
+        0 12px 30px -26px rgba(190, 90, 82, 0.38);
     }
 
     .hero-box h1 {
@@ -65,9 +79,14 @@ const pageDescription =
       height: auto;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      border-radius: 16px;
+      border: 4px solid rgba(255, 255, 255, 0.82);
+      border-radius: 20px;
       margin-top: 1.5rem;
       display: block;
+      filter: saturate(1.06) contrast(1.02);
+      box-shadow:
+        0 24px 48px -28px rgba(28, 25, 23, 0.55),
+        0 12px 28px -22px rgba(194, 65, 12, 0.42);
     }
 
     .filters {
@@ -79,23 +98,35 @@ const pageDescription =
     }
 
     .filter-btn {
-      border: 1px solid var(--border);
-      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 0.52rem 1.15rem;
       border-radius: 999px;
       font-family: var(--font-sans);
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        0 10px 22px -16px rgba(28, 25, 23, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
     .filter-btn:hover {
-      opacity: 0.88;
+      opacity: 0.96;
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 14px 26px -16px rgba(28, 25, 23, 0.6);
     }
 
     .filter-btn.is-active {
-      outline: 2px solid var(--text-main);
+      outline: 2px solid rgba(255, 255, 255, 0.95);
       outline-offset: 2px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 0 0 4px rgba(28, 25, 23, 0.16),
+        0 16px 30px -18px rgba(28, 25, 23, 0.65);
+      transform: translateY(-1px);
     }
 
     .posts-list {
@@ -105,11 +136,14 @@ const pageDescription =
     }
 
     .post-card {
-      background: var(--surface);
-      border-radius: 18px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--cat-bg) 145%);
+      border-radius: 22px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 22px 48px -34px var(--cat-shadow),
+        0 10px 28px -24px rgba(28, 25, 23, 0.35);
       display: flex;
       flex-direction: row;
       align-items: stretch;
@@ -117,8 +151,11 @@ const pageDescription =
     }
 
     .post-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.07);
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 30px 58px -34px var(--cat-shadow),
+        0 16px 34px -26px rgba(28, 25, 23, 0.42);
     }
 
     .card-image-link {
@@ -137,6 +174,7 @@ const pageDescription =
       display: block;
       margin: 0;
       border-radius: 0;
+      filter: saturate(1.05) contrast(1.02);
       transition: transform 0.4s ease;
     }
 
@@ -156,259 +194,4 @@ const pageDescription =
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .category-badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .card-title {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.3;
-      margin: 0 0 0.6rem;
-    }
-
-    .card-title a {
-      color: var(--text-main);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .card-title a:hover {
-      color: var(--primary);
-    }
-
-    .card-excerpt {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin: 0 0 1.1rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-cta {
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      align-self: flex-start;
-    }
-
-    .card-cta:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 3.5rem 1.5rem;
-      background: var(--surface);
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 680px) {
-      .hero-box {
-        padding: 2rem 1.25rem;
-      }
-      .hero-box h1 {
-        font-size: 1.65rem;
-      }
-      .post-card {
-        flex-direction: column;
-      }
-      .card-image-link {
-        flex: none;
-        width: 100%;
-      }
-      .card-body {
-        padding: 1.35rem;
-      }
-    }
-  </style>
-
-  <!-- Hero Section -->
-  <section class="hero-box">
-    <h1>Beleza, bem-estar e uma casa acolhedora, sem complicação.</h1>
-    <p>
-      Guias práticos e inspiradores sobre autocuidado, saúde cotidiana e decoração afetiva em Português, Inglês e Espanhol.
-    </p>
-    <img
-      src="/images/capa-lica-chagas-blog.webp"
-      alt="Lica Chagas Blog: casa e decoração, beleza e saúde e bem-estar"
-      width="1600"
-      height="912"
-      loading="eager"
-      fetchpriority="high"
-      class="hero-img"
-    />
-  </section>
-
-  <!-- Filtros de Categoria -->
-  <section class="filters" id="category-filters">
-    <button
-      type="button"
-      data-filter="all"
-      class="filter-btn is-active"
-      style="background: #1c1917; color: #fafaf9;"
-    >
-      Todos os artigos
-    </button>
-    <button
-      type="button"
-      data-filter="Casa & Decoração"
-      class="filter-btn"
-      style="background: #ffedd5; color: #c2410c;"
-    >
-      Casa & Decoração
-    </button>
-    <button
-      type="button"
-      data-filter="Beleza"
-      class="filter-btn"
-      style="background: #fce8e6; color: #be5a52;"
-    >
-      Beleza
-    </button>
-    <button
-      type="button"
-      data-filter="Saúde e Bem-estar"
-      class="filter-btn"
-      style="background: #e6f0ed; color: #4d7c6f;"
-    >
-      Saúde e Bem-estar
-    </button>
-  </section>
-
-  <!-- Lista Editorial de Artigos -->
-  {sortedPosts.length === 0 ? (
-    <div class="empty-state">
-      <p>Em breve novos artigos de Beleza, Saúde e Bem-estar e Casa & Decoração.</p>
-    </div>
-  ) : (
-    <section class="posts-list" id="posts-grid">
-      {sortedPosts.map((post) => {
-        const cat = categoryStyles[post.data.category] || categoryStyles['Casa & Decoração'];
-        const translatedLabel = cat.labels[post.data.lang] || post.data.category;
-
-        return (
-          <div
-            data-category={post.data.category}
-            data-lang={post.data.lang}
-            class="post-card"
-          >
-            <a href={`/blog/${post.id}`} class="card-image-link">
-              <img
-                src={post.data.image}
-                alt={post.data.title}
-                width="800"
-                height="800"
-                loading="lazy"
-              />
-            </a>
-
-            <div class="card-body">
-              <div class="card-meta">
-                <span
-                  class="category-badge"
-                  style={`background-color: ${cat.bg}; color: ${cat.color};`}
-                >
-                  {translatedLabel}
-                </span>
-              </div>
-
-              <h2 class="card-title">
-                <a href={`/blog/${post.id}`}>{post.data.title}</a>
-              </h2>
-
-              <p class="card-excerpt">{post.data.description}</p>
-
-              <a
-                href={`/blog/${post.id}`}
-                class="card-cta"
-                style={`color: ${cat.color};`}
-              >
-                {post.data.lang === 'en'
-                  ? 'Read full article →'
-                  : post.data.lang === 'es'
-                  ? 'Leer artículo completo →'
-                  : 'Ler artigo completo →'}
-              </a>
-            </div>
-          </div>
-        );
-      })}
-    </section>
-  )}
-</BaseLayout>
-
-<script>
-  const catButtons = document.querySelectorAll('.filter-btn');
-  const langButtons = document.querySelectorAll('[data-lang-filter]');
-  const cards = document.querySelectorAll('.post-card');
-
-  let activeCategory = 'all';
-  let activeLang = 'all';
-
-  function applyFilters() {
-    cards.forEach((card) => {
-      const cardCat = card.getAttribute('data-category');
-      const cardLang = card.getAttribute('data-lang');
-      const matchCat = activeCategory === 'all' || cardCat === activeCategory;
-      const matchLang = activeLang === 'all' || cardLang === activeLang;
-      (card as HTMLElement).style.display = matchCat && matchLang ? 'flex' : 'none';
-    });
-  }
-
-  function setLangUI(lang) {
-    activeLang = lang;
-    langButtons.forEach((b) => {
-      b.classList.toggle('is-active', b.getAttribute('data-lang-filter') === lang);
-    });
-    applyFilters();
-  }
-
-  const initialLang = new URLSearchParams(window.location.search).get('lang');
-  if (initialLang && ['all', 'pt', 'en', 'es'].includes(initialLang)) {
-    setLangUI(initialLang);
-  }
-
-  langButtons.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const lang = btn.getAttribute('data-lang-filter') || 'all';
-      setLangUI(lang);
-      const url = new URL(window.location.href);
-      if (lang === 'all') {
-        url.searchParams.delete('lang');
-      } else {
-        url.searchParams.set('lang', lang);
-      }
-      window.history.replaceState({}, '', url);
-    });
-  });
-
-  catButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeCategory = btn.getAttribute('data-filter') || 'all';
-      catButtons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      applyFilters();
-    });
-  });
-</script>
+      margin-bottom
