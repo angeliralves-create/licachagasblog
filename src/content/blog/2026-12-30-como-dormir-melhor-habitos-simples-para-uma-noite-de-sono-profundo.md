@@ -202,11 +202,11 @@ A constância é o que faz a diferença.
 
 *💛 Se você comprar por algum link daqui, recebo uma pequena comissão que ajuda a manter o blog — e você não paga nada a mais por isso. Obrigada pelo apoio!*
 
-- **Máscara de dormir 3D blackout, sem pressão nos olhos** na Shopee → [Ver na Shopee](https://s.shopee.com.br/8poW6t5Vjb)
-- **Travesseiro confortável antiácaro 50x70 cm** na Shopee → [Ver na Shopee](https://s.shopee.com.br/7AgI7qFzNk)
-- **Cortina blackout para quarto, corta-luz** na Shopee → [Ver na Shopee](https://s.shopee.com.br/2gDslanplA)
-- **Luz noturna LED de luz quente para cabeceira** na Shopee → [Ver na Shopee](https://s.shopee.com.br/3BA9MXYGcH)
-- **Chá de camomila sem cafeína para a rotina da noite** na Shopee → [Ver na Shopee](https://s.shopee.com.br/qmEaHBXna)
+- **Máscara de dormir 3D blackout, sem pressão nos olhos** → [Amei, quero ver!](https://s.shopee.com.br/8poW6t5Vjb)
+- **Travesseiro confortável antiácaro 50x70 cm** → [Amei, quero ver!](https://s.shopee.com.br/7AgI7qFzNk)
+- **Cortina blackout para quarto, corta-luz** → [Amei, quero ver!](https://s.shopee.com.br/2gDslanplA)
+- **Luz noturna LED de luz quente para cabeceira** → [Amei, quero ver!](https://s.shopee.com.br/3BA9MXYGcH)
+- **Chá de camomila sem cafeína para a rotina da noite** → [Amei, quero ver!](https://s.shopee.com.br/qmEaHBXna)
 
 ## **Conclusão**
 
