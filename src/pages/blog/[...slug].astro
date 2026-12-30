@@ -107,7 +107,30 @@ const translatedLabel = cat.labels[post.data.lang] || post.data.category;
     }
 
     article :global(table) {
-      margin-bottom: 1.1rem;
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.75rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    article :global(th),
+    article :global(td) {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    article :global(th) {
+      font-weight: 700;
+      background-color: #fafaf9;
+      border-bottom: 2px solid #d6d3d1;
+    }
+
+    article :global(td:first-child) {
+      font-weight: 600;
+      width: 38%;
     }
 
     .foto-artigo {
