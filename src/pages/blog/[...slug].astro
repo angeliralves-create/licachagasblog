@@ -39,9 +39,19 @@ const translatedLabel = cat.labels[post.data.lang] || post.data.category;
     // Move a foto do artigo para o meio do texto (depois do 4º parágrafo).
     (function () {
       var foto = document.querySelector('.foto-artigo');
-      if (!foto) return;
-      var paragrafos = document.querySelectorAll('article > p');
-      if (paragrafos.length > 4) paragrafos[3].after(foto);
+      if (foto) {
+        var paragrafos = document.querySelectorAll('article > p');
+        if (paragrafos.length > 4) paragrafos[3].after(foto);
+      }
+      // Copia o título de cada coluna para a célula (rótulo no celular).
+      document.querySelectorAll('article table').forEach(function (tabela) {
+        var titulos = Array.from(tabela.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
+        tabela.querySelectorAll('tbody tr').forEach(function (linha) {
+          linha.querySelectorAll('td').forEach(function (celula, i) {
+            if (titulos[i]) celula.setAttribute('data-rotulo', titulos[i]);
+          });
+        });
+      });
     })();
   </script>
 
@@ -70,9 +80,16 @@ const translatedLabel = cat.labels[post.data.lang] || post.data.category;
     article :global(table:has(th:nth-child(3)) th:nth-child(2)), article :global(table:has(th:nth-child(3)) td:nth-child(2)) { width: 34%; }
     .foto-artigo { width: 100%; height: auto; border: 4px solid rgba(255, 255, 255, 0.88); border-radius: 20px; display: block; margin: 1.75rem 0; filter: saturate(1.05) contrast(1.02); box-shadow: 0 24px 48px -30px var(--cat-shadow), 0 14px 32px -26px rgba(28, 25, 23, 0.45); }
     @media (max-width: 640px) {
-      article { padding: 1.5rem 1rem; }
-      article :global(table) { font-size: 0.78rem; line-height: 1.4; margin: 1rem 0 1.4rem; }
-      article :global(th), article :global(td) { padding: 0.45rem 0.35rem; }
+      :global(main) { padding-left: 0.75rem; padding-right: 0.75rem; }
+      article { padding: 1.5rem 1rem; overflow-x: clip; }
+      /* No celular a tabela vira cartãozinhos empilhados: nada vaza do fundo branco. */
+      article :global(table), article :global(tbody), article :global(tr), article :global(td) { display: block; width: auto !important; max-width: 100% !important; box-sizing: border-box; }
+      article :global(table) { font-size: 0.92rem; line-height: 1.5; margin: 1rem 0 1.4rem; box-shadow: none; }
+      article :global(thead) { display: none; }
+      article :global(tbody tr) { border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 16px; background: linear-gradient(135deg, #ffffff 0%, var(--cat-bg) 160%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 30px -24px var(--cat-shadow); padding: 0.55rem 0.9rem 0.7rem; margin-bottom: 0.8rem; }
+      article :global(td) { border-bottom: 0; padding: 0.18rem 0; overflow-wrap: anywhere; }
+      article :global(td:first-child) { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 800; color: var(--cat); padding-bottom: 0.3rem; margin-bottom: 0.35rem; border-bottom: 2px solid var(--cat-light); }
+      article :global(td:not(:first-child)::before) { content: attr(data-rotulo); display: block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cat); margin-top: 0.35rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .voltar-artigos { transition: none; }
