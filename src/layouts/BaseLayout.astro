@@ -30,11 +30,19 @@ const { title, description, lang = 'pt' } = Astro.props;
 
     body {
       font-family: var(--font-sans);
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(252, 232, 230, 0.85), transparent 34rem),
+        radial-gradient(circle at 92% 4%, rgba(230, 240, 237, 0.9), transparent 32rem),
+        linear-gradient(180deg, #fff7ed 0%, var(--bg) 22rem);
       color: var(--text-main);
       line-height: 1.75;
       margin: 0;
       -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #fce8e6;
+      color: #7f2d26;
     }
 
     h1, h2, h3, h4, .font-serif {
@@ -46,9 +54,10 @@ const { title, description, lang = 'pt' } = Astro.props;
 
     /* Cabeçalho */
     header {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 247, 237, 0.92));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(231, 229, 228, 0.9);
+      box-shadow: 0 10px 30px -22px rgba(194, 65, 12, 0.45);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -75,7 +84,10 @@ const { title, description, lang = 'pt' } = Astro.props;
     }
 
     .logo span {
-      color: var(--primary);
+      background: linear-gradient(90deg, #c2410c, #be5a52);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       font-style: italic;
     }
 
@@ -83,10 +95,13 @@ const { title, description, lang = 'pt' } = Astro.props;
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      background: var(--bg);
+      background: linear-gradient(180deg, #ffffff, #fff7ed);
       padding: 0.25rem;
       border-radius: 999px;
       border: 1px solid var(--border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 8px 20px -16px rgba(28, 25, 23, 0.45);
     }
 
     .lang-btn {
@@ -109,9 +124,11 @@ const { title, description, lang = 'pt' } = Astro.props;
     }
 
     .lang-btn.is-active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.08);
+      background: linear-gradient(180deg, #d95316, var(--primary));
+      color: #ffffff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 7px 16px -10px rgba(194, 65, 12, 0.75);
     }
 
     /* Conteúdo Principal */
@@ -123,11 +140,14 @@ const { title, description, lang = 'pt' } = Astro.props;
 
     /* Estilo dos Artigos */
     article {
-      background: var(--surface);
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf9 55%, #fff7ed 130%);
       padding: 3rem;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.03);
+      border-radius: 24px;
+      border: 1px solid rgba(231, 229, 228, 0.95);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 24px 55px -34px rgba(28, 25, 23, 0.38),
+        0 10px 28px -24px rgba(194, 65, 12, 0.35);
     }
 
     article h1 { font-size: 2.25rem; margin-top: 0; margin-bottom: 1rem; }
@@ -137,8 +157,9 @@ const { title, description, lang = 'pt' } = Astro.props;
     article img {
       max-width: 100%;
       height: auto;
-      border-radius: 14px;
+      border-radius: 18px;
       margin: 1.75rem 0;
+      box-shadow: 0 20px 42px -26px rgba(28, 25, 23, 0.5);
     }
 
     article a {
@@ -151,8 +172,12 @@ const { title, description, lang = 'pt' } = Astro.props;
 
     /* Rodapé */
     footer {
-      background: var(--surface);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(252, 232, 230, 0.9), transparent 24rem),
+        radial-gradient(circle at 85% 0%, rgba(230, 240, 237, 0.95), transparent 24rem),
+        linear-gradient(180deg, #ffffff, #fff7ed);
       border-top: 1px solid var(--border);
+      box-shadow: 0 -18px 40px -38px rgba(28, 25, 23, 0.45);
       margin-top: 5rem;
       padding: 3rem 1.5rem;
       text-align: center;
@@ -176,6 +201,12 @@ const { title, description, lang = 'pt' } = Astro.props;
     }
 
     .footer-links a:hover { color: var(--primary); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(194, 65, 12, 0.35);
+      outline-offset: 3px;
+    }
 
     @media (max-width: 640px) {
       article { padding: 1.75rem 1.25rem; border-radius: 16px; }
@@ -285,116 +316,4 @@ const { title, description, lang = 'pt' } = Astro.props;
   // 5) Reserva: país do leitor, pelo Cloudflare (/cdn-cgi/trace).
   var PAISES_PT = ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"];
   var PAISES_ES = ["ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU",
-                   "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PA", "UY", "PR", "GQ"];
-
-  fetch("/cdn-cgi/trace")
-    .then(function (r) { return r.text(); })
-    .then(function (texto) {
-      var match = texto.match(/^loc=([A-Z]{2})$/m);
-      var pais = match ? match[1] : "";
-      if (PAISES_PT.indexOf(pais) !== -1) return irPara("pt");
-      if (PAISES_ES.indexOf(pais) !== -1) return irPara("es");
-      return irPara("en");
-    })
-    .catch(function () { irPara("en"); });
-})();
-
-// Lica Chagas Blog — tradução dos textos fixos (PT → EN / ES)
-(function () {
-  var params = new URLSearchParams(window.location.search);
-  var lang = params.get("lang");
-
-  if (!lang) {
-    try { lang = localStorage.getItem("lica-lang"); } catch (e) {}
-  }
-  if (lang !== "en" && lang !== "es") return; // PT e "Todos" ficam como estão
-
-  var DICIONARIO = {
-    en: {
-      "Beleza, Saúde, Bem-estar e Casa & Decoração | Lica Chagas Blog":
-        "Beauty, Health, Wellness and Home & Decor | Lica Chagas Blog",
-      "Selecionar idioma": "Select language",
-      "Todos": "All",
-      "Beleza, bem-estar e uma casa acolhedora, sem complicação.":
-        "Beauty, wellness and a cozy home, without the fuss.",
-      "Guias práticos e inspiradores sobre autocuidado, saúde cotidiana e decoração afetiva em Português, Inglês e Espanhol.":
-        "Practical, inspiring guides on self-care, everyday health and heartfelt home decor in Portuguese, English and Spanish.",
-      "Todos os artigos": "All articles",
-      "Beleza": "Beauty",
-      "Saúde e Bem-estar": "Health & Wellness",
-      "Casa & Decoração": "Home & Decor",
-      "Em breve novos artigos de Beleza, Saúde e Bem-estar e Casa & Decoração.":
-        "New articles on Beauty, Health & Wellness and Home & Decor coming soon.",
-      "Sobre Mim": "About Me",
-      "Contato": "Contact",
-      "Política de Privacidade": "Privacy Policy",
-      "Termos de Uso": "Terms of Use",
-      "© 2026 Lica Chagas Blog — Beleza, Saúde, Bem-estar e Casa & Decoração.":
-        "© 2026 Lica Chagas Blog — Beauty, Health, Wellness and Home & Decor."
-    },
-    es: {
-      "Beleza, Saúde, Bem-estar e Casa & Decoração | Lica Chagas Blog":
-        "Belleza, Salud, Bienestar y Hogar y Decoración | Lica Chagas Blog",
-      "Selecionar idioma": "Seleccionar idioma",
-      "Todos": "Todos",
-      "Beleza, bem-estar e uma casa acolhedora, sem complicação.":
-        "Belleza, bienestar y un hogar acogedor, sin complicaciones.",
-      "Guias práticos e inspiradores sobre autocuidado, saúde cotidiana e decoração afetiva em Português, Inglês e Espanhol.":
-        "Guías prácticas e inspiradoras sobre autocuidado, salud cotidiana y decoración afectiva en Portugués, Inglés y Español.",
-      "Todos os artigos": "Todos los artículos",
-      "Beleza": "Belleza",
-      "Saúde e Bem-estar": "Salud y Bienestar",
-      "Casa & Decoração": "Hogar y Decoración",
-      "Em breve novos artigos de Beleza, Saúde e Bem-estar e Casa & Decoração.":
-        "Muy pronto, nuevos artículos de Belleza, Salud y Bienestar y Hogar y Decoración.",
-      "Sobre Mim": "Sobre mí",
-      "Contato": "Contacto",
-      "Política de Privacidade": "Política de Privacidad",
-      "Termos de Uso": "Términos de Uso",
-      "© 2026 Lica Chagas Blog — Beleza, Saúde, Bem-estar e Casa & Decoração.":
-        "© 2026 Lica Chagas Blog — Belleza, Salud, Bienestar y Hogar y Decoración."
-    }
-  };
-
-  var traducoes = DICIONARIO[lang];
-
-  function traduzir() {
-    if (traducoes[document.title]) document.title = traducoes[document.title];
-
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var nos = [];
-    while (walker.nextNode()) nos.push(walker.currentNode);
-
-    nos.forEach(function (no) {
-      var texto = no.nodeValue.trim();
-      if (traducoes[texto]) {
-        no.nodeValue = no.nodeValue.replace(texto, traducoes[texto]);
-      }
-    });
-
-    document.querySelectorAll("[aria-label]").forEach(function (el) {
-      var rotulo = el.getAttribute("aria-label");
-      if (traducoes[rotulo]) el.setAttribute("aria-label", traducoes[rotulo]);
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", traduzir);
-  } else {
-    traduzir();
-  }
-
-  // Se os filtros redesenharem parte da página, traduz de novo.
-  var agendado = false;
-  new MutationObserver(function () {
-    if (agendado) return;
-    agendado = true;
-    requestAnimationFrame(function () {
-      agendado = false;
-      traduzir();
-    });
-  }).observe(document.body, { childList: true, subtree: true });
-})();
-  </script>
-</body>
-</html>
+                   "BO", "DO", "HN
