@@ -139,7 +139,7 @@ Just avoid very intense exercise close to bedtime, because it can leave your bod
 ## **A summary to keep**
 
 | Habit | How to put it into practice |
-|---|---|
+| ----------------------- | ------------------------------------------------ |
 | Regular schedule | Go to bed and wake up at similar times every day |
 | Calm ritual | Warm shower, tea, reading, or gentle stretching |
 | Fewer screens | Turn off your phone 30 minutes before bed |
@@ -198,16 +198,6 @@ Some people notice improvement within a few days.
 For others, the body takes a few weeks to get used to the new rhythm.
 
 Consistency is what makes the difference.
-
-## **Products that go with these ideas**
-
-*💛 If you buy through a link here, I earn a small commission that helps keep the blog going — and you do not pay anything extra for it. Thank you for your support!*
-
-- **3D blackout sleep mask, no pressure on the eyes** on Amazon → [View on Amazon](PASTE_HERE_LINK_1_3D_SLEEP_MASK)
-- **Comfortable anti-dust-mite pillow** on Amazon → [View on Amazon](PASTE_HERE_LINK_2_PILLOW)
-- **Blackout curtains for the bedroom** on Amazon → [View on Amazon](PASTE_HERE_LINK_3_BLACKOUT_CURTAINS)
-- **Warm-light LED night light for the bedside** on Amazon → [View on Amazon](PASTE_HERE_LINK_4_NIGHT_LIGHT)
-- **Caffeine-free chamomile tea for your night routine** on Amazon → [View on Amazon](PASTE_HERE_LINK_5_CHAMOMILE_TEA)
 
 ## **Conclusion**
 
