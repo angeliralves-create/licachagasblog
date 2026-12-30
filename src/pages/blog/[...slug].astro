@@ -43,6 +43,12 @@ const translatedLabel = cat.labels[post.data.lang] || post.data.category;
         var paragrafos = document.querySelectorAll('article > p');
         if (paragrafos.length > 4) paragrafos[3].after(foto);
       }
+      // Link de afiliada na lista fica sempre na linha de baixo, com a setinha.
+      document.querySelectorAll('article li a').forEach(function (link) {
+        link.parentNode.insertBefore(document.createElement('br'), link);
+        var anterior = link.previousSibling && link.previousSibling.previousSibling;
+        if (anterior && anterior.nodeType === 3) anterior.textContent = anterior.textContent.replace(/\s*→\s*$/, '');
+      });
       // Copia o título de cada coluna para a célula (rótulo no celular).
       document.querySelectorAll('article table').forEach(function (tabela) {
         var titulos = Array.from(tabela.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
@@ -70,6 +76,7 @@ const translatedLabel = cat.labels[post.data.lang] || post.data.category;
     article :global(li) { margin-bottom: 0.4rem; }
     article :global(a) { color: var(--cat); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; white-space: nowrap; }
     article :global(li a) { display: inline-block; margin-top: 0.15rem; }
+    article :global(li a)::before { content: '→ '; }
     article :global(blockquote) { margin: 1.5rem 0; padding: 1rem 1.2rem; border-left: 5px solid var(--cat); border-radius: 0 16px 16px 0; background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), var(--cat-bg)); box-shadow: 0 16px 34px -28px var(--cat-shadow); }
     article :global(hr) { border: 0; height: 3px; border-radius: 999px; margin: 2rem 0; background: linear-gradient(90deg, transparent, var(--cat-light), var(--cat), transparent); opacity: 0.55; }
     article :global(table) { width: 100%; max-width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; margin: 1.25rem 0 1.75rem; font-size: 0.95rem; line-height: 1.6; box-shadow: 0 18px 38px -32px var(--cat-shadow); }
