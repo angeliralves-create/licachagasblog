@@ -22,10 +22,18 @@ const pageDescription = 'Guias práticos de beleza, saúde, bem-estar e casa & d
 
 <BaseLayout title={pageTitle} description={pageDescription}>
   <style>
-    .hero-box { position: relative; overflow: hidden; text-align: center; padding: 2.75rem 2rem; margin-bottom: 2rem; border-radius: 26px; border: 1px solid rgba(254, 215, 170, 0.95); background: radial-gradient(circle at 8% 0%, rgba(252, 232, 230, 0.95), transparent 24rem), radial-gradient(circle at 92% 0%, rgba(230, 240, 237, 0.95), transparent 24rem), linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 26px 55px -34px rgba(194, 65, 12, 0.42), 0 12px 30px -26px rgba(190, 90, 82, 0.38); }
-    .hero-box h1 { font-size: 2.15rem; margin: 0 0 0.75rem; color: var(--text-main); }
+    .hero-box { position: relative; overflow: hidden; text-align: center; padding: 2.9rem 2rem 2.4rem; margin-bottom: 2rem; border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.95); background: radial-gradient(circle at 4% -10%, rgba(252, 232, 230, 1), transparent 22rem), radial-gradient(circle at 96% -10%, rgba(230, 240, 237, 1), transparent 22rem), radial-gradient(circle at 50% 115%, rgba(255, 237, 213, 0.95), transparent 26rem), linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -18px 34px -22px rgba(194, 65, 12, 0.35), 0 30px 60px -34px rgba(194, 65, 12, 0.48), 0 14px 34px -24px rgba(190, 90, 82, 0.42); }
+    .hero-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #c2410c, #be5a52, #4d7c6f); }
+    .hero-box::after { content: ''; position: absolute; top: -70px; left: 50%; transform: translateX(-50%); width: 70%; height: 150px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 255, 255, 0.75), transparent 70%); pointer-events: none; }
+    .hero-box > * { position: relative; z-index: 1; }
+    .hero-box h1 { font-size: 2.25rem; margin: 0 0 0.75rem; background: linear-gradient(92deg, #c2410c 5%, #be5a52 95%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 10px rgba(190, 90, 82, 0.22)); }
     .hero-box p { font-size: 1rem; color: var(--text-muted); max-width: 640px; margin: 0 auto; }
-    .hero-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-top: 1.5rem; border: 4px solid rgba(255, 255, 255, 0.82); border-radius: 20px; filter: saturate(1.06) contrast(1.02); box-shadow: 0 24px 48px -28px rgba(28, 25, 23, 0.55), 0 12px 28px -22px rgba(194, 65, 12, 0.42); }
+    .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; margin-top: 1.15rem; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.38rem 0.95rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.9); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 24px -16px var(--pill-shadow); }
+    .hero-pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--pill); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.75), 0 3px 8px -2px var(--pill-shadow); }
+    .hero-photo { position: relative; margin-top: 1.6rem; border-radius: 22px; }
+    .hero-photo::after { content: ''; position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 38%, transparent 78%, rgba(194, 65, 12, 0.10)); pointer-events: none; }
+    .hero-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 5px solid rgba(255, 255, 255, 0.92); border-radius: 22px; filter: saturate(1.12) contrast(1.03); box-shadow: 0 32px 58px -30px rgba(28, 25, 23, 0.58), 0 16px 34px -22px rgba(194, 65, 12, 0.5), 0 8px 22px -16px rgba(190, 90, 82, 0.45); }
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 2.25rem; }
     .filter-btn { border: 1px solid rgba(255, 255, 255, 0.75); padding: 0.52rem 1.15rem; border-radius: 999px; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 10px 22px -16px rgba(28, 25, 23, 0.55); transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
     .filter-btn:hover { opacity: 0.96; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 14px 26px -16px rgba(28, 25, 23, 0.6); }
@@ -58,7 +66,14 @@ const pageDescription = 'Guias práticos de beleza, saúde, bem-estar e casa & d
   <section class="hero-box">
     <h1>Beleza, bem-estar e uma casa acolhedora, sem complicação.</h1>
     <p>Guias práticos e inspiradores sobre autocuidado, saúde cotidiana e decoração afetiva em Português, Inglês e Espanhol.</p>
-    <img src="/images/capa-lica-chagas-blog.webp" alt="Lica Chagas Blog: casa e decoração, beleza e saúde e bem-estar" width="1600" height="912" loading="eager" fetchpriority="high" class="hero-img" />
+    <div class="hero-pills">
+      <span class="hero-pill" style="--pill: #c2410c; --pill-shadow: rgba(194, 65, 12, 0.45); background: linear-gradient(180deg, rgba(255,255,255,0.92), #ffedd5); color: #c2410c;"><i></i>Casa & Decoração</span>
+      <span class="hero-pill" style="--pill: #be5a52; --pill-shadow: rgba(190, 90, 82, 0.45); background: linear-gradient(180deg, rgba(255,255,255,0.92), #fce8e6); color: #be5a52;"><i></i>Beleza</span>
+      <span class="hero-pill" style="--pill: #4d7c6f; --pill-shadow: rgba(77, 124, 111, 0.45); background: linear-gradient(180deg, rgba(255,255,255,0.92), #e6f0ed); color: #4d7c6f;"><i></i>Saúde e Bem-estar</span>
+    </div>
+    <div class="hero-photo">
+      <img src="/images/capa-lica-chagas-blog.webp" alt="Lica Chagas Blog: casa e decoração, beleza e saúde e bem-estar" width="1600" height="912" loading="eager" fetchpriority="high" class="hero-img" />
+    </div>
   </section>
 
   <section class="filters" id="category-filters">
@@ -134,20 +149,4 @@ const pageDescription = 'Guias práticos de beleza, saúde, bem-estar e casa & d
       setLangUI(lang);
       const url = new URL(window.location.href);
       if (lang === 'all') {
-        url.searchParams.delete('lang');
-      } else {
-        url.searchParams.set('lang', lang);
-      }
-      window.history.replaceState({}, '', url);
-    });
-  });
-
-  catButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeCategory = btn.getAttribute('data-filter') || 'all';
-      catButtons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      applyFilters();
-    });
-  });
-</script>
+        url.searchParams.delete
